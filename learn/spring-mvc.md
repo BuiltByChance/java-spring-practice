@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/04-mvc/README.md)　·　[独立练习](../practice/04-mvc/README.md#try-b0306)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Java 从文件、类、方法到对象](basics/java.md)　·　[Java 集合、泛型、异常与接口](basics/java-values.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)　·　[包名、类路径、JAR 和 Maven](basics/maven.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Java 从文件、类、方法到对象](basics/java.md)　·　[Java 集合、泛型、异常与接口](basics/java-values.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)　·　[包名、类路径、JAR 和 Maven](basics/maven.md)
 
 **需要时回看**　[Spring Boot](spring-boot.md)　·　[依赖注入](dependency-injection.md)　·　[Servlet 与 Web 容器](servlet.md)
 

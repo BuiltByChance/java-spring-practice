@@ -2,7 +2,9 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/01-java/README.md)　·　[独立练习](../practice/01-java/README.md#try-b0201)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Java 从文件、类、方法到对象](basics/java.md)　·　[Java 集合、泛型、异常与接口](basics/java-values.md)　·　[包名、类路径、JAR 和 Maven](basics/maven.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Java 从文件、类、方法到对象](basics/java.md)　·　[Java 集合、泛型、异常与接口](basics/java-values.md)　·　[包名、类路径、JAR 和 Maven](basics/maven.md)
+
+[先猜结果，再一步步核对](walk.md#walk-borrow)
 
 先做一个不用网页的程序。图书馆的要求是每次借 1 至 3 本，不能借到负库存。输入有两个数字，库存和这次想借的本数。成功时需要知道还剩多少、借出了多少。失败时需要告诉调用者，究竟是申请不合法还是书不够。
 

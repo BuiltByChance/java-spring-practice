@@ -1,8 +1,16 @@
 # Java Web 与 Spring · 从头学
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
 
 先在一个 Java 文件里算出能否借书。再把请求、对象创建、数据库和事务分别交给合适的组件。
+
+## 先完成一件小事　让 Java 判断能借几本
+
+[打开终端、进入目录、读命令、停止服务](basics/terminal.md) → [Java 从文件、类、方法到对象](basics/java.md) → [Java](java.md) → [JUnit](junit.md)
+
+用有效、越界和刚好到上限的数字，分别测试返回结果和异常。
+
+## 逐篇学习
 
 第一次读代码，先按 [基础课目录](basics/README.md) 选择要补的写法。每篇开头给出本篇会用到的基础。遇到长程序先跟一组明确输入，看执行到哪一行时结果发生变化。
 
@@ -29,4 +37,4 @@
 
 ---
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)

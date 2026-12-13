@@ -2,7 +2,9 @@
 
 先在一个 Java 文件里算出能否借书。再把请求、对象创建、数据库和事务分别交给合适的组件。
 
-**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　Java 给借书写一条规则，弄懂参数、返回值和异常究竟走向哪里](learn/java.md)　·　[全部 18 篇讲解](learn/README.md)
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[看懂术语和符号](learn/basics/symbols.md)　·　[逐步看](learn/walk.md)　·　[第 1 篇　Java 给借书写一条规则，弄懂参数、返回值和异常究竟走向哪里](learn/java.md)　·　[全部 18 篇讲解](learn/README.md)
+
+**短路线**　[让 Java 判断能借几本](learn/README.md)　用有效、越界和刚好到上限的数字，分别测试返回结果和异常。
 
 同一笔图书借阅，先用 Java 证明规则，再用 Servlet 返回网页，用 Spring 装配对象、提供 HTTP 接口，最后验证两种数据库访问方式怎样共享事务。每章独立编译，前一章的输出不必拷进下一章。
 

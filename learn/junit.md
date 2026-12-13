@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/01-java/README.md)　·　[独立练习](../practice/01-java/README.md#try-b0803)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Java 从文件、类、方法到对象](basics/java.md)　·　[Java 集合、泛型、异常与接口](basics/java-values.md)　·　[包名、类路径、JAR 和 Maven](basics/maven.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Java 从文件、类、方法到对象](basics/java.md)　·　[Java 集合、泛型、异常与接口](basics/java-values.md)　·　[包名、类路径、JAR 和 Maven](basics/maven.md)
 
 **需要时回看**　[Java](java.md)　·　[单元测试](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/unit-testing.md)
 
@@ -71,7 +71,7 @@ assertThrows(IllegalStateException.class, () -> Rules.borrow(0, 1));
 
 </details>
 
-[JUnit 写测试](https://docs.junit.org/current/writing-tests/)　·　[断言](https://docs.junit.org/current/writing-tests/assertions.html)　·　[Maven Surefire](https://maven.apache.org/surefire/maven-surefire-plugin/)
+[JUnit 写测试](https://docs.junit.org/current/writing-tests/test-classes-and-methods.html)　·　[断言](https://docs.junit.org/current/writing-tests/assertions.html)　·　[Maven Surefire](https://maven.apache.org/surefire/maven-surefire-plugin/)
 
 ---
 
