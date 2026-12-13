@@ -1,6 +1,6 @@
 # 05　Hibernate 和 MyBatis 访问同一张表，为什么读到两个库存
 
-[← 上一章](../04-mvc/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)
+[← 上一章](../04-mvc/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)
 
 **验收目标**　能识别实体状态、SQL 影响行数与事务提交三类证据，避免把内存对象当作数据库最新状态。
 
@@ -19,6 +19,8 @@
 </details>
 
 <a id="learn-b0701"></a><a id="learn-b0702"></a>
+
+**先读懂这一步**　[对象关系映射](../../learn/orm.md)　·　[Hibernate](../../learn/hibernate.md)
 
 <details>
 <summary>先修回顾与原始资料 · 对象关系映射 / Hibernate</summary>
@@ -81,6 +83,8 @@ JPA 是持久化 API，Hibernate 在这里负责具体实现。映射把 Java �
 ## 直接写 SQL 的责任
 
 <a id="learn-b0703"></a>
+
+**先读懂这一步**　[MyBatis](../../learn/mybatis.md)
 
 <details>
 <summary>先修回顾与原始资料 · MyBatis</summary>
@@ -242,4 +246,4 @@ SQL 条件同时检查主键、库存和版本，成功时推进版本。两次�
 
 ---
 
-[← 上一章](../04-mvc/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)
+[← 上一章](../04-mvc/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)

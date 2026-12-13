@@ -1,6 +1,6 @@
 # 04　用 Spring MVC 和 Spring Boot 暴露可测试的借阅接口
 
-[← 上一章](../03-spring/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-data/README.md)
+[← 上一章](../03-spring/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-data/README.md)
 
 **验收目标**　能按一次 HTTP 请求定位控制器、构造注入、服务规则与响应序列化，并打包启动。
 
@@ -19,6 +19,8 @@
 </details>
 
 <a id="learn-b0307"></a><a id="learn-b0308"></a>
+
+**先读懂这一步**　[Spring Boot](../../learn/spring-boot.md)　·　[约定优于配置](../../learn/convention.md)
 
 <details>
 <summary>先修回顾与原始资料 · Spring Boot / 约定优于配置</summary>
@@ -56,6 +58,8 @@ public class Books {
 ## 从路由一路跟到库存
 
 <a id="learn-b0306"></a>
+
+**先读懂这一步**　[Spring MVC](../../learn/spring-mvc.md)
 
 <details>
 <summary>先修回顾与原始资料 · Spring MVC</summary>
@@ -251,4 +255,4 @@ MockMvc 使用真正的 MVC 映射和应用上下文，却没有实际监听端�
 
 ---
 
-[← 上一章](../03-spring/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-data/README.md)
+[← 上一章](../03-spring/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-data/README.md)

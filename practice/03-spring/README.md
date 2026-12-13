@@ -1,6 +1,6 @@
 # 03　不启动 Web 服务，先弄清 Spring 容器究竟做了什么
 
-[← 上一章](../02-servlet/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-mvc/README.md)
+[← 上一章](../02-servlet/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-mvc/README.md)
 
 **验收目标**　会注册 Bean，沿构造器解释依赖来源，用精确计数检查哪些方法经过切面。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-b0301"></a><a id="learn-b0302"></a><a id="learn-b0303"></a><a id="learn-b0304"></a>
+
+**先读懂这一步**　[Spring Framework](../../learn/spring-framework.md)　·　[控制反转](../../learn/inversion-of-control.md)　·　[依赖注入](../../learn/dependency-injection.md)　·　[Spring 容器](../../learn/spring-container.md)
 
 <details>
 <summary>先修回顾与原始资料 · Spring Framework / 控制反转 / 依赖注入 / Spring 容器</summary>
@@ -97,6 +99,8 @@ public class Wiring {
 ## 数清 AOP 边界
 
 <a id="learn-b0305"></a>
+
+**先读懂这一步**　[面向切面编程](../../learn/spring-aop.md)
 
 <details>
 <summary>先修回顾与原始资料 · 面向切面编程</summary>
@@ -243,4 +247,4 @@ Shelf 不再自行选择或创建 Stock。普通单例配置在刷新上下文�
 
 ---
 
-[← 上一章](../02-servlet/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-mvc/README.md)
+[← 上一章](../02-servlet/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-mvc/README.md)

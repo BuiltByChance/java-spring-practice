@@ -1,6 +1,6 @@
 # 01　Java 与 JUnit 先把借阅规则写成可执行的约定
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-servlet/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-servlet/README.md)
 
 **验收目标**　从源码编译、运行带包名的类，用参数化测试和异常断言给借阅数量划边界。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-b0201"></a>
+
+**先读懂这一步**　[Java](../../learn/java.md)
 
 <details>
 <summary>先修回顾与原始资料 · Java</summary>
@@ -68,6 +70,8 @@ stock 和 count 是调用方传入的 int 值。方法不会改写调用者的�
 ## 用 JUnit 复核六个例子
 
 <a id="learn-b0803"></a>
+
+**先读懂这一步**　[JUnit](../../learn/junit.md)
 
 <details>
 <summary>先修回顾与原始资料 · JUnit</summary>
@@ -169,4 +173,4 @@ mvn "-Dtest=RulesTest#keepsBalance" test
 
 ---
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-servlet/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-servlet/README.md)

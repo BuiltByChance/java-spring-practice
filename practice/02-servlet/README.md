@@ -1,6 +1,6 @@
 # 02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR
 
-[← 上一章](../01-java/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-spring/README.md)
+[← 上一章](../01-java/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-spring/README.md)
 
 **验收目标**　找到一次请求的上下文路径、Servlet 映射和模板，并区分字节码、容器 API 与部署包。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-b0202"></a><a id="learn-b0203"></a>
+
+**先读懂这一步**　[J2EE](../../learn/j2ee.md)　·　[Servlet 与 Web 容器](../../learn/servlet.md)
 
 <details>
 <summary>先修回顾与原始资料 · J2EE / Servlet 与 Web 容器</summary>
@@ -37,6 +39,8 @@ J2EE 是早期企业 Java 平台名称，后来演进为 Java EE、Jakarta EE。
 ## 先构建，再定位 URL
 
 <a id="learn-b0206"></a>
+
+**先读懂这一步**　[WAR 包](../../learn/war.md)
 
 <details>
 <summary>先修回顾与原始资料 · WAR 包</summary>
@@ -131,6 +135,8 @@ public class BookServlet extends HttpServlet {
 ## 在原始响应中找到结果
 
 <a id="learn-b0204"></a><a id="learn-b0205"></a>
+
+**先读懂这一步**　[后端渲染](../../learn/server-rendering.md)　·　[JSP](../../learn/jsp.md)
 
 <details>
 <summary>先修回顾与原始资料 · 后端渲染 / JSP</summary>
@@ -255,4 +261,4 @@ JSP 由容器翻译与编译成可执行的服务端代码。表达式从 reques
 
 ---
 
-[← 上一章](../01-java/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-spring/README.md)
+[← 上一章](../01-java/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-spring/README.md)

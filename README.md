@@ -1,5 +1,9 @@
 # Java Web 与 Spring实战笔记
 
+先在一个 Java 文件里算出能否借书。再把请求、对象创建、数据库和事务分别交给合适的组件。
+
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　Java 给借书写一条规则，弄懂参数、返回值和异常究竟走向哪里](learn/java.md)　·　[全部 18 篇讲解](learn/README.md)
+
 同一笔图书借阅，先用 Java 证明规则，再用 Servlet 返回网页，用 Spring 装配对象、提供 HTTP 接口，最后验证两种数据库访问方式怎样共享事务。每章独立编译，前一章的输出不必拷进下一章。
 
 **工具**　JDK 17、Maven 3.9，第二章另需 Tomcat 11 的解压目录。先检查 `mvn -version` 显示实际 JDK。网络只用于首次解析依赖。当前示例采用 jakarta 命名空间。历史平台名在第二章单独对照。
@@ -7,6 +11,30 @@
 [下载源码与笔记 ZIP](https://github.com/BuiltByChance/java-spring-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/java-spring-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
 **5 章 · 18 个条目 · 18 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
+
+## 按技术从头看
+
+先看讲解中的例子，合上答案自己改一个条件，再到配套实作对照源码。
+
+**01　Java 与 JUnit 先把借阅规则写成可执行的约定**
+
+[Java](learn/java.md)　·　[JUnit](learn/junit.md)
+
+**02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR**
+
+[J2EE](learn/j2ee.md)　·　[Servlet 与 Web 容器](learn/servlet.md)　·　[WAR 包](learn/war.md)　·　[后端渲染](learn/server-rendering.md)　·　[JSP](learn/jsp.md)
+
+**03　不启动 Web 服务，先弄清 Spring 容器究竟做了什么**
+
+[依赖注入](learn/dependency-injection.md)　·　[控制反转](learn/inversion-of-control.md)　·　[Spring Framework](learn/spring-framework.md)　·　[Spring 容器](learn/spring-container.md)　·　[面向切面编程](learn/spring-aop.md)
+
+**04　用 Spring MVC 和 Spring Boot 暴露可测试的借阅接口**
+
+[Spring Boot](learn/spring-boot.md)　·　[约定优于配置](learn/convention.md)　·　[Spring MVC](learn/spring-mvc.md)
+
+**05　Hibernate 和 MyBatis 访问同一张表，为什么读到两个库存**
+
+[对象关系映射](learn/orm.md)　·　[Hibernate](learn/hibernate.md)　·　[MyBatis](learn/mybatis.md)
 
 ## 第一次动手
 
