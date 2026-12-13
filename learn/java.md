@@ -106,6 +106,25 @@ java -cp out study.Rules
 
 [Java 中的类](https://dev.java/learn/classes-objects/)　·　[记录类](https://dev.java/learn/records/)　·　[抛出和处理异常](https://dev.java/learn/exceptions/)　·　[本实作用到的 Java 17 编译器](https://docs.oracle.com/en/java/javase/17/docs/specs/man/javac.html)
 
+## 换个情况，自己判断
+
+把整数 7 存在 x 里，调用 after(x, 2) 算出差值，却没有把返回值赋给任何变量。下一行打印 x 会看到什么？
+
+- **A**　2
+- **B**　5
+- **C**　7
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 调用时把整数值传给了形参。返回的 5 没有写回 x，所以原变量仍保存 7。
+
+**如果你选了 A**　第二个实参被用来做减法。它没有赋给调用方的 x。
+
+**如果你选了 B**　方法 return 把结果送回调用处。要覆盖 x，还需要写 x = after(x, 2)。
+
+</details>
+
 ---
 
 **继续动手**　[Java 与 JUnit 先把借阅规则写成可执行的约定](../practice/01-java/README.md)　·　[独立完成一道变式](../practice/01-java/README.md#try-b0201)

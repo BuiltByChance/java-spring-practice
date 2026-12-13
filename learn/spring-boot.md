@@ -85,6 +85,25 @@ public class Hello {
 
 [Spring Boot 项目结构](https://docs.spring.io/spring-boot/reference/using/structuring-your-code.html)　·　[启动类注解](https://docs.spring.io/spring-boot/reference/using/using-the-springbootapplication-annotation.html)　·　[外部配置](https://docs.spring.io/spring-boot/reference/features/external-config.html)　·　[可执行包](https://docs.spring.io/spring-boot/specification/executable-jar/nested-jars.html)
 
+## 换个情况，自己判断
+
+默认端口在应用配置里是 8394，这次启动时加了 --server.port=8395，正常生效。停止后去掉参数再启动，端口是什么？
+
+- **A**　8394
+- **B**　8395
+- **C**　8080
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 命令行只覆盖这一次启动的取值。文件里的默认值仍为 8394，且题中没有其他覆盖来源。
+
+**如果你选了 B**　命令行不会把参数反写进打好的应用包。
+
+**如果你选了 C**　只有在没有本项目端口设置等条件下，才会使用框架通常的默认端口。
+
+</details>
+
 ---
 
 **继续动手**　[用 Spring MVC 和 Spring Boot 暴露可测试的借阅接口](../practice/04-mvc/README.md)　·　[独立完成一道变式](../practice/04-mvc/README.md#try-b0307)

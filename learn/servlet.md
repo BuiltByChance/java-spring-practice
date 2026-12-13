@@ -87,6 +87,25 @@ resp.getWriter().println("书号 " + id + " 可借 " + stock + " 本");
 
 [HttpServlet 的方法约定](https://jakarta.ee/specifications/servlet/6.1/apidocs/jakarta.servlet/jakarta/servlet/http/HttpServlet.html)　·　[ServletRequest 参数与属性](https://jakarta.ee/specifications/servlet/6.1/apidocs/jakarta.servlet/jakarta/servlet/ServletRequest.html)
 
+## 换个情况，自己判断
+
+容器把 /book 的两个并发请求交给同一个 Servlet。把当前读者的编号存入它的实例字段，有什么后果？
+
+- **A**　浏览器会自动按不同的请求创建两个 Java 对象
+- **B**　请求共享同一个实例，可能误读另一个读者的编号
+- **C**　每次调用 doGet 都会自动复制所有实例字段
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 实例字段属于这一个共享对象。请求专属数据宜用方法局部变量或当前请求对象携带。
+
+**如果你选了 A**　浏览器发送 HTTP 请求，Java 对象的创建和调度由服务器一侧的容器管理。
+
+**如果你选了 C**　每次调用都有自己的局部变量。共享对象的字段没有按请求复制。
+
+</details>
+
 ---
 
 **继续动手**　[Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](../practice/02-servlet/README.md)　·　[独立完成一道变式](../practice/02-servlet/README.md#try-b0203)

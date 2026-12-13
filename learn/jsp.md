@@ -65,6 +65,25 @@ WEB-INF 下的页面不作为普通静态资源允许外部直接读取。直接
 
 [Jakarta Pages 规范](https://jakarta.ee/specifications/pages/4.0/)　·　[Tomcat 的 JSP 引擎](https://tomcat.apache.org/tomcat-11.0-doc/jasper-howto.html)
 
+## 换个情况，自己判断
+
+Servlet 在 request 上放入 left，随后发重定向让浏览器重新请求另一个页面。为什么新页面读不到原来的请求属性？
+
+- **A**　JSP 只能读取数据库字段，不能读请求属性
+- **B**　重定向会把所有属性自动改成大写键名
+- **C**　浏览器又发起一次请求，原请求的属性没有随之传递
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 若希望同一次请求内由 JSP 渲染，可在服务器内转发。跨请求的数据则要有明确的传递方式。
+
+**如果你选了 A**　表达式可以取请求作用域里的值，关键是这个值是否就在当前请求里。
+
+**如果你选了 B**　重定向给的是新地址，没有自动发生属性复制和改名。
+
+</details>
+
 ---
 
 **继续动手**　[Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](../practice/02-servlet/README.md)　·　[独立完成一道变式](../practice/02-servlet/README.md#try-b0205)

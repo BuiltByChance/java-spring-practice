@@ -67,6 +67,25 @@ public class DeskDemo {
 
 [Spring 官方的构造器注入示例](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html)　·　[Java 接口](https://dev.java/learn/interfaces/)
 
+## 换个情况，自己判断
+
+测试希望咨询台固定回答余 9 本，生产时查真实库存。哪种写法让两边都能复用同一份咨询台代码？
+
+- **A**　在咨询台构造方法里写死创建生产数据库连接
+- **B**　每做一次测试就把咨询台里的查询语句改为 return 9
+- **C**　创建咨询台时传入一个符合库存查询接口的对象
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 咨询台只按接口取数。生产入口传真实实现，测试入口能传固定返回 9 的实现。
+
+**如果你选了 A**　这样一创建对象就依赖真实连接，外部很难把库存来源换掉。
+
+**如果你选了 B**　这会修改被测程序，测完还得改回去，无法用同一套代码比较。
+
+</details>
+
 ---
 
 **继续动手**　[不启动 Web 服务，先弄清 Spring 容器究竟做了什么](../practice/03-spring/README.md)　·　[独立完成一道变式](../practice/03-spring/README.md#try-b0303)

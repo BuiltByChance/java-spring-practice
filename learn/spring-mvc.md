@@ -77,6 +77,25 @@ preview 的最后一个字段需要真假值，`left >= count` 正好得到 bool
 
 [Spring MVC 的统一入口](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet.html)　·　[请求映射](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-requestmapping.html)　·　[请求体](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/requestbody.html)　·　[异常处理](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-exceptionhandler.html)
 
+## 换个情况，自己判断
+
+POST /api/books/8/borrow 的 JSON 正文是 {"count":2}。路径变量绑定 id，正文绑定借阅申请。方法收到哪两个数？
+
+- **A**　id 为 8，count 缺失，因为没有 ?count=2
+- **B**　id 为 8，count 为 2
+- **C**　id 为 2，count 为 8
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 先根据路径模板取书号，再按正文结构读取申请数量，两处分别绑定。
+
+**如果你选了 A**　本方法从请求正文取数量。只有设计成读取查询参数时才需要相应的查询字符串。
+
+**如果你选了 C**　这把两个来源颠倒了。网址中的 8 位于书号占位符的位置。
+
+</details>
+
 ---
 
 **继续动手**　[用 Spring MVC 和 Spring Boot 暴露可测试的借阅接口](../practice/04-mvc/README.md)　·　[独立完成一道变式](../practice/04-mvc/README.md#try-b0306)

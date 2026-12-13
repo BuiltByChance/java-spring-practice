@@ -62,6 +62,25 @@ jar --list --file nested.war
 
 [JDK 17 的 jar 命令](https://docs.oracle.com/en/java/javase/17/docs/specs/man/jar.html)　·　[Tomcat 11 的应用布局](https://tomcat.apache.org/tomcat-11.0-doc/appdev/deployment.html)
 
+## 换个情况，自己判断
+
+归档内有正确的页面和 Servlet，容器实际将它挂在 /school，类映射 /book。应首先验证哪条请求路径？
+
+- **A**　/school/book
+- **B**　/school/WEB-INF/classes/book
+- **C**　/book
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 先按应用上下文 /school 找到部署单元，再在里面匹配 /book。
+
+**如果你选了 B**　WEB-INF/classes 用于放置程序类。外部请求走应用公开的映射。
+
+**如果你选了 C**　它缺少这次部署的上下文路径，通常会落到根应用。
+
+</details>
+
 ---
 
 **继续动手**　[Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](../practice/02-servlet/README.md)　·　[独立完成一道变式](../practice/02-servlet/README.md#try-b0206)

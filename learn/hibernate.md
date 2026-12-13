@@ -89,6 +89,25 @@ clear 之后 a 已脱离管理，当时值为 3。最后改为操作 c，则 a �
 
 [EntityManager 的 find、clear 和 refresh](https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/EntityManager.html)　·　[Hibernate 用户指南](https://docs.hibernate.org/orm/7.2/userguide/html_single/Hibernate_User_Guide.html)　·　[Spring 编程式事务](https://docs.spring.io/spring-framework/reference/data-access/transaction/programmatic.html)
 
+## 换个情况，自己判断
+
+在同一持久化上下文中已取得 book。另一条直接 SQL 在同事务里改了该行，哪一步能让这个受管对象重新取到库里的值？
+
+- **A**　只调用 flush 就能把数据库的值拉回对象
+- **B**　在没有待保留的本地改动时执行 refresh(book)
+- **C**　连续按同一主键 find 两次，必定发起两次新的查询
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** refresh 从数据库重新装载状态，会覆盖对象的当前字段。题中同事务已经能看见那条更新。
+
+**如果你选了 A**　flush 的主要方向是把待写的对象改动同步到数据库，方向和重新装载不同。
+
+**如果你选了 C**　持久化上下文会复用已管理的实例，重复 find 未必再次读取该行。
+
+</details>
+
 ---
 
 **继续动手**　[Hibernate 和 MyBatis 访问同一张表，为什么读到两个库存](../practice/05-data/README.md)　·　[独立完成一道变式](../practice/05-data/README.md#try-b0702)

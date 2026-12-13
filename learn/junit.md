@@ -73,6 +73,25 @@ assertThrows(IllegalStateException.class, () -> Rules.borrow(0, 1));
 
 [JUnit 写测试](https://docs.junit.org/current/writing-tests/test-classes-and-methods.html)　·　[断言](https://docs.junit.org/current/writing-tests/assertions.html)　·　[Maven Surefire](https://maven.apache.org/surefire/maven-surefire-plugin/)
 
+## 换个情况，自己判断
+
+有人把拒绝借阅的条件从 stock &lt; count 改成 stock &lt;= count。哪条 JUnit 用例最能抓住这个错误？
+
+- **A**　库存 3 借 2，断言余 1
+- **B**　库存 3 借 3，断言成功且余 0
+- **C**　库存 2 借 3，断言库存不足
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 两个运算符只有在两边相等时给出不同结果。原规则允许刚好借完。
+
+**如果你选了 A**　3 比 2 大，两种写法都不会拒绝，错误会被漏掉。
+
+**如果你选了 C**　2 比 3 小，两种写法都会拒绝，测试都能通过。
+
+</details>
+
 ---
 
 **继续动手**　[Java 与 JUnit 先把借阅规则写成可执行的约定](../practice/01-java/README.md)　·　[独立完成一道变式](../practice/01-java/README.md#try-b0803)

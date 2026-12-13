@@ -65,6 +65,25 @@ public class Flow {
 
 [Spring 容器与 Bean 的关系](https://docs.spring.io/spring-framework/reference/core/beans/introduction.html)　·　[依赖注入与协作对象](https://docs.spring.io/spring-framework/reference/core/beans/dependencies.html)
 
+## 换个情况，自己判断
+
+框架启动后一直等待请求，只有网址匹配时才调用我写的处理函数。哪件事最能体现这里的控制反转？
+
+- **A**　函数把计算结果返回给调用者
+- **B**　我把函数从一个文件搬到另一个文件
+- **C**　框架决定何时调用我提供的处理函数
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 你提供被调用的行为，等待、匹配和调度的主流程由框架掌握。
+
+**如果你选了 A**　普通函数也能 return。返回值的方向没有说明谁组织整个流程。
+
+**如果你选了 B**　文件位置影响组织方式。看控制权还需要跟踪实际由谁发起调用。
+
+</details>
+
 ---
 
 **继续动手**　[不启动 Web 服务，先弄清 Spring 容器究竟做了什么](../practice/03-spring/README.md)　·　[独立完成一道变式](../practice/03-spring/README.md#try-b0302)

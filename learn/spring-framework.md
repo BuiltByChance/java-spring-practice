@@ -91,6 +91,25 @@ class FirstSpringTest {
 
 [基于 Java 的容器配置](https://docs.spring.io/spring-framework/reference/core/beans/java/basic-concepts.html)　·　[容器概览](https://docs.spring.io/spring-framework/reference/core/beans/basics.html)　·　[Spring Framework 各部分](https://docs.spring.io/spring-framework/reference/overview.html)
 
+## 换个情况，自己判断
+
+配置中由 @Bean 方法 desk 创建 Desk，参数是一个 Stock。容器已有唯一的 Stock 对象。传给 desk 的实参通常从哪里来？
+
+- **A**　Java 编译器会在所有构造方法里插入 new Stock()
+- **B**　第一次请求的查询字符串会被当作 Stock 直接传入
+- **C**　Spring 从已登记的候选对象中解析出所需的 Stock
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 配置方法声明依赖类型，容器在调用时为它准备满足条件的对象。
+
+**如果你选了 A**　这段装配发生在容器创建对象的过程中，编译器不会通用地代写依赖创建逻辑。
+
+**如果你选了 B**　创建应用对象和从一次 HTTP 请求提取参数是两件事。这个配置也能用于无网页的程序。
+
+</details>
+
 ---
 
 **继续动手**　[不启动 Web 服务，先弄清 Spring 容器究竟做了什么](../practice/03-spring/README.md)　·　[独立完成一道变式](../practice/03-spring/README.md#try-b0301)

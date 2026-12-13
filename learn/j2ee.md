@@ -51,6 +51,25 @@ jar --list --file "$CATALINA_HOME/lib/servlet-api.jar" | grep 'http/HttpServlet.
 
 [Jakarta EE 9 平台规范](https://jakarta.ee/specifications/platform/9/)　·　[Tomcat 各版本实现的规范](https://tomcat.apache.org/whichversion.html)　·　[本课使用的 Servlet 6.1](https://jakarta.ee/specifications/servlet/6.1/)
 
+## 换个情况，自己判断
+
+旧项目导入 javax.servlet.http.HttpServlet，新项目只带 Jakarta Servlet 6 的接口包。为什么直接复制会找不到这个类？
+
+- **A**　应用里缺少同名的 Servlet 网页文件
+- **B**　HttpServlet 的类名首字母不该大写
+- **C**　包名从 javax.servlet 改成了 jakarta.servlet
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 新规范的包名使用 jakarta.servlet。Java 通过包含包名的全名区分类，需要配套迁移相应的引用与依赖。
+
+**如果你选了 A**　编译时解析导入依靠可用的 Java 类型，HTML 文件不能提供这个类。
+
+**如果你选了 B**　HttpServlet 这一类名的大小写正确。这里变化的是前面的包名。
+
+</details>
+
 ---
 
 **继续动手**　[Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](../practice/02-servlet/README.md)　·　[独立完成一道变式](../practice/02-servlet/README.md#try-b0202)

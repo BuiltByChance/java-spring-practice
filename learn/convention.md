@@ -45,6 +45,25 @@
 
 [Spring 组件扫描](https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html)　·　[Maven 的目录约定](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html)
 
+## 换个情况，自己判断
+
+启动类位于 study，默认组件扫描。新控制器的类文件在包里，注解正确，却声明 package catalog.web。优先改哪处？
+
+- **A**　给文件名添加 Controller 后缀而保留原包
+- **B**　移到 study.web 包并重新构建
+- **C**　把处理方法的 Java 名字改成访问的网址
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 默认扫描从启动类所在包向下展开。catalog.web 在这个范围之外，也可以显式指定扫描范围。
+
+**如果你选了 A**　后缀方便读者辨认职责，不能扩大组件扫描范围。
+
+**如果你选了 C**　使用映射注解时路径由注解决定。连控制器都未登记，改方法名不能让容器找到它。
+
+</details>
+
 ---
 
 **继续动手**　[用 Spring MVC 和 Spring Boot 暴露可测试的借阅接口](../practice/04-mvc/README.md)　·　[独立完成一道变式](../practice/04-mvc/README.md#try-b0308)

@@ -77,6 +77,25 @@ public class Manual {
 
 [Jakarta Persistence 的实体](https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/Entity.html)　·　[EntityManager 与持久化上下文](https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/EntityManager.html)
 
+## 换个情况，自己判断
+
+书表有 id、stock 两列，每行是一种书。第 7 行的 stock 是 12。对象里只有一份这行对应的 Book，会少算 11 本吗？
+
+- **A**　会，因为每一列都需要独立的 Book 对象
+- **B**　会，因为一份对象只能代表数值 1
+- **C**　不会，这个对象可以用一个属性保存 12
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 映射规则以书目记录为单位。记录表示哪一种书，stock 才表示该书当前有几本。
+
+**如果你选了 A**　通常把相关的多列映射到一个对象的多个属性，列数也无须等于对象数。
+
+**如果你选了 B**　对象的个数和属性保存的数值是独立的。换成一行代表一册，模型才会改变。
+
+</details>
+
 ---
 
 **继续动手**　[Hibernate 和 MyBatis 访问同一张表，为什么读到两个库存](../practice/05-data/README.md)　·　[独立完成一道变式](../practice/05-data/README.md#try-b0701)

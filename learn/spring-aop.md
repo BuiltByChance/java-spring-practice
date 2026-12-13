@@ -109,6 +109,25 @@ return answer;
 
 [Spring 代理和内部调用](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)　·　[切点表达式](https://docs.spring.io/spring-framework/reference/core/aop/ataspectj/pointcuts.html)　·　[环绕通知](https://docs.spring.io/spring-framework/reference/core/aop/ataspectj/advice.html)
 
+## 换个情况，自己判断
+
+代理只统计经过它的公开 int 方法。通过同一代理连调两次 twice，每次内部直接调用本对象的 left 两次。计数增多少？
+
+- **A**　2
+- **B**　6
+- **C**　4
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 两次从外部进入代理。目标内部直接调用自己的方法，没有再次经过这层代理。
+
+**如果你选了 B**　两个入口加四次内部调用是方法体的总次数。要让六次都被统计，必须改变实际拦截路径。
+
+**如果你选了 C**　这是 left 方法体运行的次数，计数逻辑挂在代理入口上。
+
+</details>
+
 ---
 
 **继续动手**　[不启动 Web 服务，先弄清 Spring 容器究竟做了什么](../practice/03-spring/README.md)　·　[独立完成一道变式](../practice/03-spring/README.md#try-b0305)

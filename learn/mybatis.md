@@ -82,6 +82,25 @@ void countRows() {
 
 [MyBatis Java API 与注解](https://mybatis.org/mybatis-3/java-api.html)　·　[参数与查询映射](https://mybatis.org/mybatis-3/sqlmap-xml.html)　·　[Spring Boot 下登记 Mapper](https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/)
 
+## 换个情况，自己判断
+
+库存 8，版本 5。连续调用两次带版本条件的 borrow，两次都传 5，成功时扣 1 并把版本加 1。两次更新的返回值依次是什么？
+
+- **A**　7、6
+- **B**　1、1
+- **C**　1、0
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 第一次影响一行并把版本改成 6。第二次的版本条件已经不成立，影响零行。
+
+**如果你选了 A**　这里返回的是影响行数。即便查询余量，第二次也因版本过期而没有扣减。
+
+**如果你选了 B**　库存充足只满足了一部分条件。第二次还必须匹配最新版本。
+
+</details>
+
 ---
 
 **继续动手**　[Hibernate 和 MyBatis 访问同一张表，为什么读到两个库存](../practice/05-data/README.md)　·　[独立完成一道变式](../practice/05-data/README.md#try-b0703)

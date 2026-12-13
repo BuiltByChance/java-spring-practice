@@ -56,6 +56,25 @@ document 指这份网页，querySelector 按 CSS 选择器查找第一个匹配�
 
 [Chrome 网络面板的响应内容](https://developer.chrome.com/docs/devtools/network/reference/#response)　·　[Tomcat 对 JSP 的实现](https://tomcat.apache.org/tomcat-11.0-doc/jasper-howto.html)
 
+## 换个情况，自己判断
+
+想证明服务器第一次发回的 HTML 已经写好「余 4 本」，哪份证据最直接？
+
+- **A**　查看接口 /books/1 的 JSON，发现 left 为 4
+- **B**　等页面加载完，在元素面板看到标题里有这几个字
+- **C**　查看这次文档请求的响应正文，找到标题内已有这几个字
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 这份响应记录了浏览器收到的初始内容。还要确认文字在可见标签中，避免把脚本中的数据当作已排好的页面。
+
+**如果你选了 A**　接口能给出 4，仍不能证明第一份 HTML 有没有用这个数生成文字。
+
+**如果你选了 B**　脚本可能已经改动过页面，此时看到的是当前结构。
+
+</details>
+
 ---
 
 **继续动手**　[Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](../practice/02-servlet/README.md)　·　[独立完成一道变式](../practice/02-servlet/README.md#try-b0204)

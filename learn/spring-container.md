@@ -76,6 +76,25 @@ assertNotSame(a, c);
 
 [Bean 作用域](https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html)　·　[候选限定](https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-qualifiers.html)　·　[生命周期回调](https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html)
 
+## 换个情况，自己判断
+
+同一容器中两个默认单例 Bean 都是 Desk 类型，名字分别是 east、west，未指定首选项。getBean(Desk.class) 怎样选？
+
+- **A**　因为都是单例，容器会自动把二者合并成同一对象
+- **B**　自动返回名称按字母排首位的 east
+- **C**　仅按类型不能唯一确定，可显式用名字再配类型取得
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 单例针对每个 Bean 定义。两个定义可以各有一个单例，按类型查找时会产生歧义。
+
+**如果你选了 A**　单例作用域不要求同一 Java 类在整个容器只能有一份定义。
+
+**如果你选了 B**　名称排序没有为按类型查询指定首选对象。
+
+</details>
+
 ---
 
 **继续动手**　[不启动 Web 服务，先弄清 Spring 容器究竟做了什么](../practice/03-spring/README.md)　·　[独立完成一道变式](../practice/03-spring/README.md#try-b0304)
