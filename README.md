@@ -4,9 +4,9 @@
 
 **工具**　JDK 17、Maven 3.9，第二章另需 Tomcat 11 的解压目录。先检查 `mvn -version` 显示实际 JDK。网络只用于首次解析依赖。当前示例采用 jakarta 命名空间。历史平台名在第二章单独对照。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/java-spring-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/java-spring-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/java-spring-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/java-spring-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
-**5 章 · 18 个条目 · 18 道分项练习与对应解法 · 1 项综合验收**
+**5 章 · 18 个条目 · 18 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
 
 ## 第一次动手
 
@@ -15,6 +15,12 @@
 `mvn test`
 
 **通过条件**　边界与异常的六个测试实例都通过。
+
+## 改错挑战
+
+**[借阅服务先查到有书，更新却没有命中](practice/challenge/README.md)**　用构造器注入可替换的库存仓库，区分参数错误、未找到、库存不足和条件写入冲突。
+
+在 `practice/challenge` 中先运行检查，观察失败再改代码。初始版本故意保留问题。JDK 17。已验证初始实现触发失败，参考实现通过同一套 6 项检查。
 
 ## 把借阅业务从 Servlet 做到 Spring MVC 与持久层
 
