@@ -6,6 +6,15 @@
 
 **实测**　JDK 17、Maven 3.9、JUnit Jupiter 6。运行 main 和六个测试实例
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [pom.xml](pom.xml)
+- [src/main/java/study/Rules.java](src/main/java/study/Rules.java)
+- [src/test/java/study/RulesTest.java](src/test/java/study/RulesTest.java)
+
+</details>
+
 <a id="learn-b0201"></a>
 
 <details>
@@ -13,7 +22,7 @@
 
 **Java**　Java 是静态类型编程语言，也有配套的开发和运行平台。常规构建中，编译器将源文件编译为字节码，兼容的 Java 虚拟机负责执行。
 
-[docs.oracle.com · 1](https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html)　·　[docs.oracle.com · 2](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html)
+[docs.oracle.com · 1](https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html)　·　[docs.oracle.com · 2](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html)　·　[独立练习](#try-b0201)
 
 </details>
 
@@ -65,7 +74,7 @@ stock 和 count 是调用方传入的 int 值。方法不会改写调用者的�
 
 **JUnit（Java）**　JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。参数化测试能让同一项规则在多组输入下分别执行并报告结果。
 
-[docs.junit.org](https://docs.junit.org/current/writing-tests/parameterized-classes-and-tests.html)
+[docs.junit.org](https://docs.junit.org/current/writing-tests/parameterized-classes-and-tests.html)　·　[独立练习](#try-b0803)
 
 </details>
 
@@ -123,6 +132,40 @@ mvn "-Dtest=RulesTest#keepsBalance" test
 </details>
 
 [Java 编译与运行](https://dev.java/learn/getting-started/) · [记录类](https://dev.java/learn/records/) · [JUnit 参数化](https://docs.junit.org/current/writing-tests/parameterized-classes-and-tests.html) · [Surefire](https://maven.apache.org/surefire/maven-surefire-plugin/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0201"></a>
+
+### Java
+
+把借阅纯函数独立编译到一个空的输出目录。给库存 2 分别借 1、2、3，解释正常值和异常。
+
+<details>
+<summary>核对做法与结果</summary>
+
+用 javac -d 生成包目录，从类路径根通过完全限定类名运行。前两次独立调用分别剩余 1 和 0。第三次应进入不足分支，记录输入库存与返回对象由谁保存。
+
+[回看讲解](#learn-b0201)
+
+</details>
+
+<a id="try-b0803"></a>
+
+### JUnit（Java）
+
+让 JUnit 能发现把 `stock < count` 改成 `stock <= count` 的错误。
+
+<details>
+<summary>核对做法与结果</summary>
+
+加入库存恰好等于申请数的参数行，断言成功且剩余为零。临时改坏条件，保留失败测试名，再恢复并用 mvn test 复核。非法数量用 assertThrows 单独覆盖。
+
+[回看讲解](#learn-b0803)
+
+</details>
 
 ---
 

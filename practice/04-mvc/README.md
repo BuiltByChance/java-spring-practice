@@ -6,6 +6,18 @@
 
 **实测**　Spring Boot 4.0、MockMvc、独立可执行 JAR。验证状态码、响应体、扣减后再读和运行时端口覆盖
 
+<details>
+<summary>本章文件 · 6 份</summary>
+
+- [pom.xml](pom.xml)
+- [src/main/java/study/Api.java](src/main/java/study/Api.java)
+- [src/main/java/study/Books.java](src/main/java/study/Books.java)
+- [src/main/java/study/Inventory.java](src/main/java/study/Inventory.java)
+- [src/main/resources/application.properties](src/main/resources/application.properties)
+- [src/test/java/study/ApiTest.java](src/test/java/study/ApiTest.java)
+
+</details>
+
 <a id="learn-b0307"></a><a id="learn-b0308"></a>
 
 <details>
@@ -13,11 +25,11 @@
 
 **Spring Boot**　在 Spring 基础上用依赖组合与条件式自动配置简化应用启动。类路径上的库、配置属性以及已有 Bean 共同决定某个默认配置是否生效。
 
-[Spring 文档](https://docs.spring.io/spring-boot/reference/using/auto-configuration.html)
+[Spring 文档](https://docs.spring.io/spring-boot/reference/using/auto-configuration.html)　·　[独立练习](#try-b0307)
 
 **约定优于配置（Convention over Configuration）**　框架把常见的项目组织方式设为默认行为，开发者只需明确声明例外。理解扫描起点，比记住所有配置项更有助于定位组件缺失。
 
-[Spring 文档](https://docs.spring.io/spring-boot/reference/using/structuring-your-code.html)
+[Spring 文档](https://docs.spring.io/spring-boot/reference/using/structuring-your-code.html)　·　[独立练习](#try-b0308)
 
 </details>
 
@@ -50,7 +62,7 @@ public class Books {
 
 **Spring MVC**　基于 Servlet 的 Web 框架。`DispatcherServlet` 接收请求，通过映射和适配器调用控制器，再根据返回值处理视图或写入响应体。
 
-[Spring 文档 · 1](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responsebody.html)
+[Spring 文档 · 1](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responsebody.html)　·　[独立练习](#try-b0306)
 
 </details>
 
@@ -126,7 +138,7 @@ public class Api {
 }
 ```
 
-DispatcherServlet 将请求交给匹配的方法。类上的公共路径和方法上的相对路径组合成完整 URL。@PathVariable 转换路径变量，@RequestBody 交给消息转换器处理 JSON，@RestController 让返回值写入响应体。单一构造器表达 Inventory 依赖。服务只判断数量与库存，不依赖 HTTP 类型；控制器把三类业务异常转换成具体状态码。大型应用宜定义更精确的异常类型，并把共享映射放到统一异常处理器。
+DispatcherServlet 将请求交给匹配的方法。类上的公共路径和方法上的相对路径组合成完整 URL。@PathVariable 转换路径变量，@RequestBody 交给消息转换器处理 JSON，@RestController 让返回值写入响应体。单一构造器表达 Inventory 依赖。服务只判断数量与库存，不依赖 HTTP 类型。控制器把三类业务异常转换成具体状态码。大型应用宜定义更精确的异常类型，并把共享映射放到统一异常处理器。
 
 在 Bash 中按顺序运行以下命令。Windows PowerShell 7 也可把 curl 换成 curl.exe。切换端口时同步修改 URL。
 
@@ -137,7 +149,7 @@ curl -i -H 'Content-Type: application/json' -d '{"count":1}' http://127.0.0.1:83
 curl -i http://127.0.0.1:8394/api/books/9
 ```
 
-依次应为 200 且 left 2、200 且 left 0、409、404。传 count 0 返回 400。若得到 415，检查请求 Content-Type；若连接失败，先查进程和端口，别先改控制器映射。synchronized 在同一服务实例内串行化操作，不保护多进程的共同库存，服务重启也会重新初始化。
+依次应为 200 且 left 2、200 且 left 0、409、404。传 count 0 返回 400。若得到 415，检查请求 Content-Type。若连接失败，先查进程和端口，别先改控制器映射。synchronized 在同一服务实例内串行化操作，不保护多进程的共同库存，服务重启也会重新初始化。
 
 ## 进程内与真实 HTTP 的区别
 
@@ -187,6 +199,55 @@ MockMvc 使用真正的 MVC 映射和应用上下文，却没有实际监听端�
 </details>
 
 [Boot 构建](https://docs.spring.io/spring-boot/4.0/reference/using/build-systems.html) · [自动配置](https://docs.spring.io/spring-boot/reference/using/auto-configuration.html) · [MVC 方法参数与结果](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods.html) · [MockMvc](https://docs.spring.io/spring-framework/reference/testing/mockmvc.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0307"></a>
+
+### Spring Boot
+
+在项目根运行 mvn package，关掉 IDE 后只靠构建产物启动服务，并换一个端口。
+
+<details>
+<summary>核对做法与结果</summary>
+
+使用 java -jar 启动可执行包，传入 --server.port=8395。检查服务日志和新端口的 API 响应。内嵌容器、依赖和入口由打包配置组织，不能把普通类文件改名当作可执行包。
+
+[回看讲解](#learn-b0307)
+
+</details>
+
+<a id="try-b0308"></a>
+
+### 约定优于配置（Convention over Configuration）
+
+同一个包分别使用默认配置与命令行覆盖值启动。列出哪些默认设置成立需要前提。
+
+<details>
+<summary>核对做法与结果</summary>
+
+比较实际监听端口，利用 --debug 的条件报告检查类路径、现有 Bean 和属性。若组件挪出启动类的扫描范围，先查扫描路径和注册条件，不能期待约定自动发现所有包。
+
+[回看讲解](#learn-b0308)
+
+</details>
+
+<a id="try-b0306"></a>
+
+### Spring MVC
+
+为 /api/books/{id}/borrow 准备无效数量、缺失书号和超库存三种请求。
+
+<details>
+<summary>核对做法与结果</summary>
+
+按绑定、服务规则、异常映射三层定位。检查 400、404、409 及对应 JSON 字段，最后 GET 确认库存未变。用层内请求测试和实际 HTTP 调用各验一次。
+
+[回看讲解](#learn-b0306)
+
+</details>
 
 ---
 

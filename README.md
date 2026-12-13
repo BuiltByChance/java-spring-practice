@@ -4,7 +4,17 @@
 
 **工具**　JDK 17、Maven 3.9，第二章另需 Tomcat 11 的解压目录。先检查 `mvn -version` 显示实际 JDK。网络只用于首次解析依赖。当前示例采用 jakarta 命名空间。历史平台名在第二章单独对照。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/java-spring-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[系列目录](https://github.com/BuiltByChance/web-protocols-review)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/java-spring-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/java-spring-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+
+**5 章 · 18 个条目 · 18 道分项练习与对应解法 · 1 项综合验收**
+
+## 第一次动手
+
+从仓库下载 ZIP 并解压。准备 JDK 17 与 Maven 3.9，进入 [practice/01-java](practice/01-java/README.md)。
+
+`mvn test`
+
+**通过条件**　边界与异常的六个测试实例都通过。
 
 ## 把借阅业务从 Servlet 做到 Spring MVC 与持久层
 
@@ -25,10 +35,18 @@
 <details>
 <summary>按层验收</summary>
 
-纯规则测试能在没有 Spring 时执行。控制器测试证明 400、404、409 与成功返回体。事务测试应从新会话检查借阅与库存一起成功或一起回滚。若走 MyBatis，检查受影响行数；使用 Hibernate 时检查版本异常。最后从实际运行的 JAR 发起请求，记录端口、响应和库中结果。解释为什么一个 @Transactional 标注在同类内部调用时可能没有独立的代理边界。
+纯规则测试能在没有 Spring 时执行。控制器测试证明 400、404、409 与成功返回体。事务测试应从新会话检查借阅与库存一起成功或一起回滚。若走 MyBatis，检查受影响行数。使用 Hibernate 时检查版本异常。最后从实际运行的 JAR 发起请求，记录端口、响应和库中结果。解释为什么一个 @Transactional 标注在同类内部调用时可能没有独立的代理边界。
 
 </details>
 
 ## 怎样核对
 
 每章开头注明实际验证的环境和边界。章内可展开概念回顾和原始资料。示例使用练习数据，真实系统还需根据版本、权限、容量与部署环境核对。
+
+**离线复习**　解压后打开 `workshop.html`，可按关键词找讲解、复制代码、做题并在本机记录进度。首次装依赖和查阅外部资料可能需要网络。
+
+## 接着练
+
+[11　微服务、网关与反向代理](https://github.com/BuiltByChance/distributed-services-practice)　·　[12　关系型、文档型与分布式数据库](https://github.com/BuiltByChance/data-systems-review)
+
+[跨专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)　·　[双窗口综合项目](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/project/README.md)

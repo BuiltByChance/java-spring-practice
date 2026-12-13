@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xi/DinIYhaIUMRtB3DCZqRyIjuTSBpYHROjys1pcBmw='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'">
+<title>Java Web 与 Spring · 实战复习</title>
+<style>:root{
+ --bg:#f7f7f2;--paper:#fff;--ink:#1c302f;--sub:#536965;--line:#dae2dd;--tick:#137260;
+ --brand:#075b4c;--light:#e1f1e9;--muted:#edf1ee;--warm:#fff1d8;--ochre:#854010;
+ --nav:69px;--side:298px;--code:#102c30;--tt:"Cascadia Mono","SFMono-Regular",Consolas,"Microsoft YaHei",monospace;
+ color-scheme:light
+}
+:root.night{--bg:#10201f;--paper:#162b29;--ink:#edf2eb;--sub:#acc0b8;--line:#355049;--brand:#8be1c1;--tick:#7bd8ba;--light:#22443d;--muted:#203a35;--warm:#503b24;--ochre:#ffd494;--code:#0b1b20;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--nav) + 18px)}
+body{margin:0;font:16px/1.76 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+[hidden],.only-sm,.sprites{display:none!important}
+button,select,input,textarea{font:inherit;color:inherit;min-width:0;background:transparent;border:0}
+button,summary,select{cursor:pointer}
+button{padding:0}
+button:disabled{opacity:.52;cursor:default}
+a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:4px}
+a,button,select,input,summary,textarea,[tabindex]{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #da882d;outline-offset:3px}
+#content:focus{outline:none}
+a:hover{color:var(--tick)}
+a svg,button svg{flex:none}
+.icon{display:inline-block;width:1.18em;height:1.18em;vertical-align:-.23em;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.iconbtn{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;flex-shrink:0}
+.iconbtn:hover{background:var(--muted)}
+.skip{position:fixed;top:-120px;left:8px;z-index:40;padding:12px;background:var(--paper)}
+.skip:focus{top:10px}
+.mast{position:sticky;z-index:8;top:0;background:var(--paper);border-bottom:1px solid var(--line)}
+.mast-body,.frame{display:flex;max-width:1550px;margin:auto}
+.mast-body{padding:0 34px;gap:23px;align-items:center;height:calc(var(--nav) - 1px)}
+.brand{display:flex;align-items:center;gap:11px;min-width:max-content;text-decoration:none;letter-spacing:-.03em;font-size:20px;font-weight:740;color:var(--ink)}
+.brand>span{display:grid;place-items:center;height:35px;width:35px;background:#0c5b50;color:#eefdf2;border-radius:10px}
+#global{margin-left:auto;display:flex;gap:8px;font-weight:600;font-size:14px}
+#global a{display:flex;align-items:center;gap:8px;color:var(--sub);text-decoration:none;padding:7px 13px;border-radius:9px}
+#global a:hover,#global a.active{color:var(--brand);background:var(--light)}
+.frame{align-items:flex-start;display:grid;grid-template-columns:var(--side) minmax(0,1fr);padding:0 34px}
+#sidebar{height:calc(100vh - var(--nav));height:calc(100dvh - var(--nav));position:sticky;top:var(--nav);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;padding-right:21px}
+.finder{padding:26px 0 0}
+.sidehead,.summary,.statline,.flex,.codehead,.page-top,.paging,.btns,.byline,.toolbar,.c-links,.tabbar,.headrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sidehead,.summary,.statline,.headrow,.paging,.page-top,.codehead{justify-content:space-between}
+.sidehead{margin-bottom:13px}
+.sidehead b{font-size:15px}
+.search{display:flex;align-items:center;gap:8px;color:var(--sub);height:42px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.search input{font-size:14px;flex:1;outline:none;color:var(--ink)}
+.search:focus-within{border-color:var(--tick);box-shadow:0 0 0 3px var(--light)}
+kbd{color:var(--sub);border:1px solid var(--line);border-radius:5px;font:13px var(--tt);padding:2px 5px}
+.selects{display:flex;gap:7px;margin-top:9px}
+select{border:1px solid var(--line);border-radius:8px;font-size:13px;padding:8px 7px;background:var(--paper);text-overflow:ellipsis}
+#which{flex:1 1 0%;width:100%}
+#loc{flex:0 0 93px}
+.seg{display:flex;gap:3px;padding:4px;background:var(--muted);border-radius:10px;margin-top:14px}
+.seg button{font-size:13px;font-weight:550;border-radius:7px;padding:5px 3px;line-height:1.6;flex:1;color:var(--sub)}
+.seg button.active{background:var(--paper);color:var(--brand);box-shadow:0 1px 3px #12342518}
+.summary{font-size:12px;margin:11px 0;color:var(--sub)}
+.summary button{color:var(--brand)}
+#results{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;min-height:0;flex:1;overscroll-behavior:contain;padding:0 6px 28px 1px;margin-right:-6px}
+#results a{display:flex;align-items:flex-start;gap:8px;text-decoration:none;font-size:13px;line-height:1.6;border-radius:7px;padding:8px 7px;margin:1px 0;color:var(--sub);overflow-wrap:anywhere}
+#results a:hover,.filelist a:hover{background:var(--muted);color:var(--brand)}
+#results .active,.filelist a.active{background:var(--light);color:var(--brand);font-weight:600}
+#results a.title{padding:12px 7px 7px;letter-spacing:.01em;line-height:1.55;margin-top:9px;border-top:1px solid var(--line);border-radius:0;font-weight:bold;color:var(--ink);font-size:14px}
+#results a.title:first-child{border-top:none;margin-top:0}
+#results a.title.active{color:var(--brand);border-radius:7px}
+#results .num{font:12px/1.75 var(--tt);min-width:18px;font-variant-numeric:tabular-nums}
+#results .title .num{color:var(--brand);font-weight:bold}
+#results .lab{min-width:0;flex:1}
+#results .lab small{color:var(--sub);display:block;margin-top:3px;font-size:12px;font-weight:400;line-height:1.5}
+#results a .mark{flex:none;font-size:13px;color:var(--brand);margin-top:1px}
+.mark.repeat{color:var(--ochre)!important}
+#resume{display:block;padding:17px 0;border-top:1px solid var(--line);font-size:13px;color:var(--sub);text-decoration:none}
+#resume b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{background:var(--line);height:6px;margin-top:8px;border-radius:30px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--tick);border-radius:30px}
+#content{width:100%;min-width:0;padding:clamp(25px,3.1vw,48px) 0 60px clamp(26px,3.7vw,58px);max-width:1120px;margin:auto;overflow-wrap:anywhere}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(26px,2.4vw,36px);font-weight:720;line-height:1.36;letter-spacing:-.02em}
+h2{font-size:clamp(20px,1.75vw,25px);line-height:1.52;font-weight:690}
+h3{font-size:18px;line-height:1.54;font-weight:650}
+p+p{margin-top:12px}
+.small,.meta,small{color:var(--sub);font-size:13px}
+.mono{font-family:var(--tt);font-variant-numeric:tabular-nums}
+.pill,.level,.badge{display:inline-flex;align-items:center;gap:4px;line-height:1.58;font-size:12px;font-weight:620;padding:3px 9px;border-radius:5px;color:var(--brand);background:var(--light)}
+.level.part,.flag,.badge{background:var(--warm);color:var(--ochre)}
+.eyebrow{display:flex;align-items:center;gap:9px;color:var(--brand);font-size:13px;font-weight:650;letter-spacing:.09em;margin:0 0 10px}
+.kicker{font:600 12px/1.7 var(--tt);letter-spacing:.11em;text-transform:uppercase}
+.muted{color:var(--sub)}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,34%);gap:25px;overflow:hidden;border-radius:20px;color:#fffcf3;background:#113e39;padding:clamp(24px,3.2vw,44px);align-items:center}
+.hero .eyebrow{color:#a3ead1;margin-bottom:17px}
+.hero h1{font-size:clamp(27px,2.5vw,39px);letter-spacing:-.02em;line-height:1.36}
+.hero p{color:#d0e5dd;line-height:1.8;margin-top:15px;font-size:15px;max-width:36em}
+.hero .btns{margin-top:25px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:9px 15px;font-size:14px;font-weight:600;text-decoration:none;line-height:1.56;background:var(--paper);color:var(--ink)}
+.btn:hover{border-color:var(--tick);color:var(--brand)}
+.btn.primary{color:var(--paper);background:var(--brand);border-color:var(--brand)}
+.btn.primary:hover{background:var(--tick)}
+.btn.slim{padding:6px 11px;font-size:13px}
+.btn.outline{border-color:#8ab6a7;color:#eef8f3;background:transparent}
+.hero .btn.primary{background:#bcf0c9;color:#144538;border-color:#bcf0c9}
+.hero .btn:hover{transform:translateY(-1px);border-color:white}
+.trace{background:#0b302e;border:1px solid #446860;border-radius:14px;padding:16px 18px;box-shadow:0 10px 15px #09262435}
+.trace-head,.trace-line{display:flex;gap:7px;align-items:center}
+.trace-head{color:#c5ded7;font:12px/1.4 var(--tt);padding-bottom:13px;border-bottom:1px solid #31534b}
+.trace-head i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffd586}
+.trace-head i+i{background:#9cdbc2}
+.trace-head span{margin-left:auto}
+.trace-line{justify-content:space-between;font-size:13px;font-weight:550;color:#f3f6f2;padding:11px 0;border-bottom:1px solid #264e45}
+.trace-line b{font:600 12px/1.6 var(--tt);color:#a1e9cb}
+.trace-line.fail b{color:#ffc480}
+.trace-line:last-of-type{border-bottom:0}
+.trace button{margin-top:3px;font-size:12px;color:#b5ead9;text-decoration:underline;text-underline-offset:4px}
+.trace-foot{font-size:12px;line-height:1.62;color:#e3f6ee;margin-top:10px}
+.lead{font-size:16px;line-height:1.8;color:var(--sub);margin:12px 0 19px}
+.headrow{margin:31px 0 14px}
+.headrow h2{font-size:21px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.statbox{border-radius:12px;padding:20px;background:var(--paper);border:1px solid var(--line)}
+.statbox strong{display:block;font:650 32px/1.2 var(--tt);color:var(--brand);margin-bottom:4px}
+.tracks,.scrolltabs{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0 17px}
+.tracks button,.chip{font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--sub);border-radius:18px;padding:6px 13px;text-decoration:none;line-height:1.62}
+.tracks button.active,.chip:hover{background:var(--light);border-color:var(--brand);color:var(--brand)}
+.tracks button:hover{border-color:var(--brand)}
+.tracks button.active{font-weight:600}
+.track-copy{font-size:15px;padding:0 2px 15px}
+.track-copy .small{display:block;margin-top:5px}
+.tilegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.tile{display:flex;flex-direction:column;gap:10px;border-radius:14px;background:var(--paper);border:1px solid var(--line);padding:20px 22px 17px;color:var(--ink);text-decoration:none}
+.tile:hover,.cardrow:hover{border-color:var(--tick);box-shadow:0 4px 14px #20362908}
+.tile .kicker{color:var(--brand)}
+.tile h3{font-size:18px}
+.tile p{font-size:14px;color:var(--sub);line-height:1.7}
+.tile .meta{padding-top:3px;margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.tile .meta .icon{color:var(--brand)}
+.section,.block,.cardrow,.answer,.empty{border-radius:15px;border:1px solid var(--line);background:var(--paper);padding:clamp(17px,2.3vw,31px)}
+.section+.section,.block+.block{margin-top:17px}
+.cardrow{display:block;text-decoration:none;color:var(--ink);margin-top:11px;padding:18px 21px}
+.cardrow h3{font-size:17px}
+.cardrow p{font-size:14px;color:var(--sub);margin-top:8px}
+.number{display:inline-grid;place-items:center;flex:none;width:34px;height:32px;background:var(--light);color:var(--brand);border-radius:8px;font:600 14px var(--tt)}
+.byline{gap:11px;flex-wrap:nowrap}
+.byline span:nth-child(2),.byline h3{flex:1}
+.quick,.callout{padding:18px 23px;background:var(--light);border-radius:13px;line-height:1.78;margin:18px 0;font-size:15px}
+.quick h3{font-size:16px;color:var(--brand);margin-bottom:6px}
+.quick p+p{margin-top:6px}
+.quick a{font-weight:600}
+.paging{margin-top:23px}
+.paging .btn{max-width:48%}
+.toolbar{margin:15px 0 18px}
+.crumbs{font-size:13px;line-height:1.6;display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:var(--sub);margin-bottom:18px}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs>i{font-style:normal;opacity:.68}
+.subnav{display:flex;flex-wrap:wrap;gap:8px 15px;margin:18px 0;padding-bottom:0;border-bottom:1px solid var(--line)}
+.subnav a{display:inline-flex;gap:7px;align-items:center;font-size:14px;text-decoration:none;color:var(--sub);font-weight:600;border-bottom:3px solid transparent;padding:8px 4px 10px}
+.subnav .active{color:var(--brand);border-color:var(--brand)}
+.subnav a:hover{color:var(--brand)}
+.evidence{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.7;color:var(--sub)}
+.evidence .level{flex-shrink:0}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:34px;padding-top:17px;border-top:1px solid var(--line);color:var(--sub);font-size:12px}
+.foot a{text-decoration:none}
+
+
+.prose{font-size:16px;line-height:1.94}
+.prose p,.prose>ol,.prose>ul,.prose .table-scroll,.prose details,.prose .codebox{margin:0 0 17px}
+.prose li{margin:4px 0;padding-left:3px}
+.prose ul,.prose ol{padding-left:1.4em}
+.prose li::marker{color:var(--brand);font-weight:600}
+.prose h2{font-size:22px;line-height:1.5;margin:31px 0 15px;padding-top:19px;border-top:1px solid var(--line)}
+.prose h2:first-child{margin-top:0;padding-top:0;border:0}
+.prose h3{margin:22px 0 10px}
+.prose blockquote{margin:12px 0;padding:9px 16px;border-left:3px solid var(--tick);color:var(--sub);background:var(--muted)}
+.prose :last-child:not(li),.prose>:last-child{margin-bottom:0}
+.prose a[target="_blank"]::after,.references a::after{content:" ↗";font-size:.8em;white-space:nowrap}
+code{font: .91em/1.6 var(--tt);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--brand);padding:2px 5px;border-radius:4px;background:var(--muted)}
+.table-scroll{overflow:auto;scrollbar-width:thin;max-width:100%}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;line-height:1.8}
+th{background:var(--muted);font-weight:650}
+th,td{border:1px solid var(--line);padding:9px 13px;vertical-align:top;min-width:82px}
+th:nth-child(2),td:nth-child(2){min-width:155px}
+details{padding:13px 17px;border:1px solid var(--line);background:var(--paper);border-radius:11px}
+details[open]>summary{margin-bottom:13px}
+summary{font-size:15px;color:var(--brand);font-weight:630}
+details>summary::marker{font-size:13px}
+.prose details>summary{line-height:1.7}
+.points{background:var(--muted);border-radius:10px;margin:0 0 18px;padding:12px 14px;line-height:1.4}
+.points .mini{font-size:12px;color:var(--sub);margin-bottom:8px}
+.points>div{display:flex;flex-wrap:wrap;gap:7px}
+.points .chip{display:inline-block;padding:3px 10px;font-size:12px;color:var(--brand)}
+.points .chip.spot{background:var(--brand);color:var(--paper)}
+.points details{border:0;padding:11px 15px;font-size:14px;line-height:1.74;margin:10px 0 0}
+.points details p{margin-bottom:6px}
+.points details summary{font-size:14px}
+.points details .references{font-size:12px}
+.codebox{border-radius:11px;color:#e8f3ef;overflow:hidden;background:var(--code);margin:15px 0 20px}
+.codehead{padding:9px 15px;border-bottom:1px solid #ffffff20;font:12px/1.5 var(--tt);min-height:43px;background:#ffffff08;gap:6px}
+.codehead span{color:#b5dace;margin-right:auto;font-weight:600;max-width:100%}
+.codehead button{display:inline-flex;gap:5px;align-items:center;color:#c7ded8;border-radius:4px;padding:3px 5px;font:12px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+.codehead button:hover{color:white;background:#ffffff20}
+pre,pre code{margin:0;background:none;font:14px/1.78 var(--tt);letter-spacing:0;color:#e4f3f0;tab-size:4;white-space:pre;word-break:normal;overflow-wrap:normal;padding:0}
+pre{padding:16px 20px;overflow:auto;scrollbar-width:thin;max-height:min(74vh,650px)}
+pre.wrap,pre.wrap code{white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{display:block;min-width:max-content}
+pre.wrap code{min-width:0}
+.codebox.compact pre{max-height:340px}
+.filelist{display:flex;flex-wrap:wrap;gap:6px;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.filelist a{font:13px/1.5 var(--tt);color:var(--sub);text-decoration:none;padding:6px 8px;border-radius:6px}
+.filelist a span{margin-right:6px}
+.references{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:13px;line-height:1.8;color:var(--sub);margin-top:12px}
+.quizbox{font-size:16px;margin-top:19px}
+.quizbox h2{font-size:17px;color:var(--brand);margin-bottom:12px}
+.quizbox .prompt{line-height:1.78;font-size:18px;letter-spacing:.005em}
+.quizbox details{margin-top:16px;font-size:15px;background:var(--bg)}
+.quizbox details p b{color:var(--brand);padding-right:8px}
+.nextactions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0}
+.nextactions .selected{background:var(--light);border-color:var(--brand);color:var(--brand)}
+.nextactions .selected.again{background:var(--warm);border-color:var(--ochre);color:var(--ochre)}
+.notesbox{margin-top:16px}
+textarea{width:100%;display:block;line-height:1.68;font-size:15px;resize:vertical;border:1px solid var(--line);border-radius:9px;margin:11px 0 4px;padding:10px 12px;background:var(--bg)}
+#toast{position:fixed;z-index:60;left:50%;bottom:25px;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:10px;box-shadow:0 10px 32px #13292a20;font-size:14px;padding:10px 18px;width:max-content;max-width:92vw}
+.empty{font-size:14px;color:var(--sub);padding:23px 16px}
+.empty p{margin-bottom:16px}
+.recordlines{margin-top:16px;display:grid;gap:10px}
+.recordlines a{text-decoration:none}
+.lineitem{padding:11px 15px;background:var(--paper);border-radius:11px;border:1px solid var(--line);font-size:14px}
+.lineitem:hover{border-color:var(--brand)}
+.lineitem p{margin-top:5px;white-space:pre-wrap;color:var(--sub);font-size:14px}
+.saved-note{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1190px){
+ :root{--side:260px}
+ .mast-body,.frame{padding-left:23px;padding-right:23px}
+ #sidebar{padding-right:16px}
+ #content{padding-left:28px}
+ .hero{gap:19px;padding:25px}
+ .hero p{font-size:14px}
+ .hero h1{font-size:28px}
+ .trace{padding:14px}
+ .btn{padding:8px 12px}
+ .tile{padding:16px}
+ .section,.block{padding:21px}
+}
+@media(max-width:980px){
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .trace{display:none}
+ .tilegrid{grid-template-columns:minmax(0,1fr)}
+ .mast-body{gap:12px}
+ #global{gap:4px}
+ #global a{padding:7px 9px}
+}
+@media(max-width:850px){
+ :root{--nav:60px}
+ .only-sm{display:inline-grid!important}
+ .mast-body,.frame{padding-left:17px;padding-right:17px}
+ .frame{display:block}
+ #sidebar{position:fixed;top:0;left:0;height:100dvh;height:100vh;height:100dvh;background:var(--bg);width:min(370px,92vw);z-index:12;visibility:hidden;transform:translateX(-100%);padding:0 16px max(8px,env(safe-area-inset-bottom))}
+ #sidebar.open{transform:translateX(0);visibility:visible}
+ .veil{position:fixed;inset:0;background:#102c309c;z-index:10}
+ .finder{padding-top:14px}
+ #content{padding:23px 0 36px}
+ .brand{font-size:17px;gap:8px}
+ .brand>span{width:31px;height:31px}
+ #global a{font-size:13px}
+ .tilegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(200px,36%)}
+ .trace{display:block}
+ .search input,select{font-size:16px}
+ kbd{display:none}
+}
+@media(max-width:660px){
+ :root{--nav:57px}
+ .frame{padding-left:14px;padding-right:14px}
+ .mast-body{gap:8px;padding:0 13px}
+ .brand>span{display:none}
+ .brand{font-size:16px}
+ .iconbtn{border:0;width:31px;height:35px}
+ #global{gap:0}
+ #global a{padding:6px}
+ #global .icon{display:none}
+ .hero,.tilegrid{grid-template-columns:minmax(0,1fr)}
+ .tilegrid{gap:11px}
+ .trace{display:none}
+ .hero{padding:23px 20px;border-radius:15px}
+ .hero h1{font-size:26px;letter-spacing:0}
+ .hero p{margin-top:12px}
+ .hero .btns{gap:9px;margin-top:18px}
+ .btn{font-size:13px;padding:9px 11px}
+ .headrow{margin-top:24px}
+ .headrow h2{font-size:20px}
+ .tracks{gap:6px;margin-bottom:12px}
+ .tracks button{font-size:12px;padding:5px 10px}
+ .section,.block,.cardrow{padding:16px}
+ .cardrow h3,.table-scroll{font-size:15px}
+ .byline{gap:8px}
+ .number{width:29px;height:28px;font-size:12px}
+ .level{white-space:nowrap;font-size:11px;padding:2px 6px}
+ .prose,.lead,.quizbox{font-size:15px}
+ .prose h2{font-size:20px;line-height:1.55}
+ .quick,.callout{padding:15px 16px;font-size:14px}
+ .points{padding:11px}
+ .points details,details{padding:11px 13px}
+ pre,pre code{font-size:13px}
+ pre{padding:14px}
+ .codehead{padding:8px 11px}
+ .quizbox .prompt{font-size:16px}
+ .subnav{gap:4px 11px}
+ .subnav a{font-size:13px;padding:7px 2px}
+ .evidence{font-size:13px}
+ .btns,.nextactions{gap:6px}
+ .stats{gap:7px}
+ .statbox{padding:11px 12px}
+ .statbox strong{font-size:25px}
+}
+@media(max-width:370px){
+ .mast-body{gap:4px;padding:0 6px}
+ #global a{padding:6px 4px;font-size:12px}
+ .brand{font-size:15px}
+ .btn{padding:8px 10px}
+ .frame{padding:0 10px}
+ .hero{padding:20px 16px}
+ .hero h1{font-size:24px}
+ .byline{flex-wrap:wrap}
+ .byline h3{min-width:68%}
+}
+@media print{
+ :root,:root.night{--paper:white;--bg:white;--ink:black;--sub:#222;--line:#ccc;--tick:#17594a;--brand:#17594a;--code:#fff;--light:#eee;--muted:#eee;color-scheme:light}
+ .mast,#sidebar,.btn,.toolbar,.paging,.subnav,.codehead button,.foot,.skip,#toast,.trace,.notesbox{display:none!important}
+ .frame,#content{display:block;max-width:none;padding:0}
+ .section,.block,.quick,.hero{border:none;display:block;padding:0;box-shadow:none}
+ .hero,.hero p,.hero .eyebrow{color:#000;background:none}
+ pre,pre code,.codehead span,.codehead{color:#222;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;max-height:none;font-size:10pt}
+ .codebox,.codebox.compact pre{overflow:visible;max-height:none;border:1px solid #ccc}
+ h1,h2,h3,summary{break-after:avoid}tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15c4-1 7 0 10 1 3-1 6-2 10-1V4c-4 0-7 0-10 2v14"/><path d="M6 9h2m8 0h2M6 13h2m8 0h2"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v6h5M8 12h8m-8 4h5"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M19 16A9 9 0 0 1 8 4a9 9 0 1 0 11 12Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="progress" viewBox="0 0 24 24"><path d="M4 20v-5m8 5V9m8 11V4"/></symbol>
+<symbol id="project" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V4c5-4 9 4 15 0v10c-5 4-10-4-15 0"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M5 5h15m-15 7h15M5 19h15"/></symbol>
+</svg>
+<a class="skip" href="#content">跳到正文</a>
+<header class="mast">
+  <div class="mast-body">
+    <button type="button" id="drawer" class="only-sm iconbtn" aria-expanded="false" aria-controls="sidebar" aria-label="搜索和目录"><svg class="icon"><use href="#menu"/></svg></button>
+    <a href="#home" class="brand" aria-label="回到首页"><span><svg class="icon"><use href="#book"/></svg></span>Web 开发实战</a>
+    <nav id="global" aria-label="学习区"></nav>
+    <button class="iconbtn" id="theme" type="button"></button>
+  </div>
+</header>
+<div class="frame">
+ <div class="veil" id="veil" hidden></div>
+ <aside id="sidebar" aria-label="检索与章节">
+   <div class="finder">
+     <div class="sidehead"><b>检索与目录</b><button class="only-sm iconbtn" id="shut" aria-label="关闭目录" type="button"><svg class="icon"><use href="#close"/></svg></button></div>
+     <label class="search"><svg class="icon"><use href="#search"/></svg><input type="search" id="query" aria-label="搜索技术、章节、正文或源码" placeholder="搜索技术、任务、源码" autocomplete="off"><kbd>/</kbd></label>
+     <div class="selects"><select id="which" aria-label="筛选专题"></select><select id="loc" aria-label="按原索引编号筛选" hidden></select></div>
+     <div class="seg" id="choice"><button type="button" data-mode="chap">章节</button><button type="button" data-mode="term">技术</button><button type="button" data-mode="again">再练</button></div>
+     <div class="summary"><span id="count" aria-live="polite"></span><button type="button" id="all">清除筛选</button></div>
+   </div>
+   <nav id="results" aria-label="检索结果"></nav>
+   <a id="resume" href="#record"></a>
+ </aside>
+ <main id="content" tabindex="-1"></main>
+</div>
+<div id="toast" role="status" hidden></div>
+<input id="upload" type="file" accept="application/json,.json" hidden>
+<noscript>本手册使用内置脚本显示内容。请在现代浏览器中打开文件，或从各仓库的 README.md 开始阅读。</noscript>
+<script type="application/json" id="data">{"groups":{"09":{"no":"09","title":"Java Web 与 Spring","goal":"把借阅业务从 Servlet 做到 Spring MVC 与持久层","repo":"java-spring-practice","url":"https://github.com/BuiltByChance/java-spring-practice","intro":"\u003cp\u003e同一笔图书借阅，先用 Java 证明规则，再用 Servlet 返回网页，用 Spring 装配对象、提供 HTTP 接口，最后验证两种数据库访问方式怎样共享事务。每章独立编译，前一章的输出不必拷进下一章。\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003e工具\u003c/strong\u003e　JDK 17、Maven 3.9，第二章另需 Tomcat 11 的解压目录。先检查 \u003ccode\u003emvn -version\u003c/code\u003e 显示实际 JDK。网络只用于首次解析依赖。当前示例采用 jakarta 命名空间。历史平台名在第二章单独对照。\u003c/p\u003e","test":"\u003cp\u003e实现一个能持久化的 \u003ccode\u003ePOST /api/books/1/borrow\u003c/code\u003e。把第四章的内存库存换成第五章的一种数据访问方式，仍要保留输入校验。成功返回剩余量，书号未知、库存不足、并发冲突要能分别追查。\u003c/p\u003e\n\u003cdetails\u003e\n\u003csummary\u003e按层验收\u003c/summary\u003e\n\u003cp\u003e纯规则测试能在没有 Spring 时执行。控制器测试证明 400、404、409 与成功返回体。事务测试应从新会话检查借阅与库存一起成功或一起回滚。若走 MyBatis，检查受影响行数。使用 Hibernate 时检查版本异常。最后从实际运行的 JAR 发起请求，记录端口、响应和库中结果。解释为什么一个 @Transactional 标注在同类内部调用时可能没有独立的代理边界。\u003c/p\u003e\n\u003c/details\u003e","zip":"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AAAAAKSBshcAAGphdmEtc3ByaW5nLXByYWN0aWNlL3ByYWN0aWNlLzAxLWphdmEvc3JjL21haW4vamF2YS9zdHVkeS9SdWxlcy5qYXZhUEsBAhQDFAAAAAgAAACNXROqEwNnAQAArAMAAEgAAAAAAAAAAAAAAKSBGBkAAGphdmEtc3ByaW5nLXByYWN0aWNlL3ByYWN0aWNlLzAxLWphdmEvc3JjL3Rlc3QvamF2YS9zdHVkeS9SdWxlc1Rlc3QuamF2YVBLAQIUAxQAAAAIAAAAjV1Gisn93xMAADUuAAAyAAAAAAAAAAAAAACkgeUaAABqYXZhLXNwcmluZy1wcmFjdGljZS9wcmFjdGljZS8wMi1zZXJ2bGV0L1JFQURNRS5tZFBLAQIUAxQAAAAIAAAAjV2ZebWfawEAAMQCAAA0AAAAAAAAAAAAAACkgRQvAABqYXZhLXNwcmluZy1wcmFjdGljZS9wcmFjdGljZS8wMi1zZXJ2bGV0L1J1bldhci5qYXZhUEsBAhQDFAAAAAgAAACNXZBxOrugAQAAWAMAAEMAAAAAAAAAAAAAAKSB0TAAAGphdmEtc3ByaW5nLXByYWN0aWNlL3ByYWN0aWNlLzAyLXNlcnZsZXQvc3JjL3N0dWR5L0Jvb2tTZXJ2bGV0LmphdmFQSwECFAMUAAAACAAAAI1dwSP9aesAAAAcAQAAQwAAAAAAAAAAAAAApIHSMgAAamF2YS1zcHJpbmctcHJhY3RpY2UvcHJhY3RpY2UvMDItc2VydmxldC93ZWIvV0VCLUlORi9wYWdlcy9ib29rLmpzcFBLAQIUAxQAAAAIAAAAjV0MkMZJMBIAACUsAAAxAAAAAAAAAAAAAACkgR40AABqYXZhLXNwcmluZy1wcmFjdGljZS9wcmFjdGljZS8wMy1zcHJpbmcvUkVBRE1FLm1kUEsBAhQDFAAAAAgAAACNXTZeiqHJAQAASwUAAC8AAAAAAAAAAAAAAKSBnUYAAGphdmEtc3ByaW5nLXByYWN0aWNlL3ByYWN0aWNlLzAzLXNwcmluZy9wb20ueG1sUEsBAhQDFAAAAAgAAACNXUZQgnH2AQAAwAQAAEcAAAAAAAAAAAAAAKSBs0gAAGphdmEtc3ByaW5nLXByYWN0aWNlL3ByYWN0aWNlLzAzLXNwcmluZy9zcmMvbWFpbi9qYXZhL3N0dWR5L1dpcmluZy5qYXZhUEsBAhQDFAAAAAgAAACNXXFwy+lZAQAAzgMAAEsAAAAAAAAAAAAAAKSBDksAAGphdmEtc3ByaW5nLXByYWN0aWNlL3ByYWN0aWNlLzAzLXNwcmluZy9zcmMvdGVzdC9qYXZhL3N0dWR5L1dpcmluZ1Rlc3QuamF2YVBLAQIUAxQAAAAIAAAAjV0Aht2WKBIAAA4tAAAuAAAAAAAAAAAAAACkgdBMAABqYXZhLXNwcmluZy1wcmFjdGljZS9wcmFjdGljZS8wNC1tdmMvUkVBRE1FLm1kUEsBAhQDFAAAAAgAAACNXfEwOR6gAQAArwQAACwAAAAAAAAAAAAAAKSBRF8AAGphdmEtc3ByaW5nLXByYWN0aWNlL3ByYWN0aWNlLzA0LW12Yy9wb20ueG1sUEsBAhQDFAAAAAgAAACNXTqVr4b+AQAA/QQAAEEAAAAAAAAAAAAAAKSBLmEAAGphdmEtc3ByaW5nLXByYWN0aWNlL3ByYWN0aWNlLzA0LW12Yy9zcmMvbWFpbi9qYXZhL3N0dWR5L0FwaS5qYXZhUEsBAhQDFAAAAAgAAACNXUgpWoudAAAAHAEAAEMAAAAAAAAAAAAAAKSBi2MAAGphdmEtc3ByaW5nLXByYWN0aWNlL3ByYWN0aWNlLzA0LW12Yy9zcmMvbWFpbi9qYXZhL3N0dWR5L0Jvb2tzLmphdmFQSwECFAMUAAAACAAAAI1d4gc3bEwBAADHAgAARwAAAAAAAAAAAAAApIGJZAAAamF2YS1zcHJpbmctcHJhY3RpY2UvcHJhY3RpY2UvMDQtbXZjL3NyYy9tYWluL2phdmEvc3R1ZHkvSW52ZW50b3J5LmphdmFQSwECFAMUAAAACAAAAI1d7eyQMkgAAABMAAAATgAAAAAAAAAAAAAApIE6ZgAAamF2YS1zcHJpbmctcHJhY3RpY2UvcHJhY3RpY2UvMDQtbXZjL3NyYy9tYWluL3Jlc291cmNlcy9hcHBsaWNhdGlvbi5wcm9wZXJ0aWVzUEsBAhQDFAAAAAgAAACNXRZ77UnQAQAAMAUAAEUAAAAAAAAAAAAAAKSB7mYAAGphdmEtc3ByaW5nLXByYWN0aWNlL3ByYWN0aWNlLzA0LW12Yy9zcmMvdGVzdC9qYXZhL3N0dWR5L0FwaVRlc3QuamF2YVBLAQIUAxQAAAAIAAAAjV3HcAkt8hEAAF4pAAAvAAAAAAAAAAAAAACkgSFpAABqYXZhLXNwcmluZy1wcmFjdGljZS9wcmFjdGljZS8wNS1kYXRhL1JFQURNRS5tZFBLAQIUAxQAAAAIAAAAjV0p629gtQEAAEAFAAAtAAAAAAAAAAAAAACkgWB7AABqYXZhLXNwcmluZy1wcmFjdGljZS9wcmFjdGljZS8wNS1kYXRhL3BvbS54bWxQSwECFAMUAAAACAAAAI1dL7OTofYAAAAhAgAAQwAAAAAAAAAAAAAApIFgfQAAamF2YS1zcHJpbmctcHJhY3RpY2UvcHJhY3RpY2UvMDUtZGF0YS9zcmMvbWFpbi9qYXZhL3N0dWR5L0Jvb2suamF2YVBLAQIUAxQAAAAIAAAAjV3uHItmaAAAAIUAAABGAAAAAAAAAAAAAACkgbd+AABqYXZhLXNwcmluZy1wcmFjdGljZS9wcmFjdGljZS8wNS1kYXRhL3NyYy9tYWluL2phdmEvc3R1ZHkvTGlicmFyeS5qYXZhUEsBAhQDFAAAAAgAAACNXRsQGBIIAQAAtwEAAEoAAAAAAAAAAAAAAKSBg38AAGphdmEtc3ByaW5nLXByYWN0aWNlL3ByYWN0aWNlLzA1LWRhdGEvc3JjL21haW4vamF2YS9zdHVkeS9TdG9ja01hcHBlci5qYXZhUEsBAhQDFAAAAAgAAACNXQU8O5p8AAAAnQAAAE8AAAAAAAAAAAAAAKSB84AAAGphdmEtc3ByaW5nLXByYWN0aWNlL3ByYWN0aWNlLzA1LWRhdGEvc3JjL21haW4vcmVzb3VyY2VzL2FwcGxpY2F0aW9uLnByb3BlcnRpZXNQSwECFAMUAAAACAAAAI1dCQ+7pPUBAAAaBgAARwAAAAAAAAAAAAAApIHcgQAAamF2YS1zcHJpbmctcHJhY3RpY2UvcHJhY3RpY2UvMDUtZGF0YS9zcmMvdGVzdC9qYXZhL3N0dWR5L0RhdGFUZXN0LmphdmFQSwECFAMUAAAACAAAAI1dM/7HSuUGAABrFQAAJgAAAAAAAAAAAAAApIE2hAAAamF2YS1zcHJpbmctcHJhY3RpY2UvcHJhY3RpY2UvaW5kZXgubWRQSwECFAMUAAAACAAAAI1dc93S23IYAAC0NwAAJQAAAAAAAAAAAAAApIFfiwAAamF2YS1zcHJpbmctcHJhY3RpY2UvcHJhY3RpY2UvcXVpei5tZFBLBQYAAAAAHQAdAOILAAAUpAAAAAA=","chap":["0901","0902","0903","0904","0905"],"skills":["b0201","b0803","b0202","b0203","b0206","b0204","b0205","b0301","b0302","b0303","b0304","b0305","b0307","b0308","b0306","b0701","b0702","b0703"],"quick":{"id":"0901","tools":"JDK 17 与 Maven 3.9","command":"\u003ccode\u003emvn test\u003c/code\u003e","result":"边界与异常的六个测试实例都通过。"},"after":["11","12"]}},"chapters":{"0901":{"id":"0901","topic":"09","folder":"01-java","files":{"pom.xml":"\u003cproject xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\"\u003e\n  \u003cmodelVersion\u003e4.0.0\u003c/modelVersion\u003e\n  \u003cgroupId\u003estudy\u003c/groupId\u003e\u003cartifactId\u003eborrow-rule\u003c/artifactId\u003e\u003cversion\u003e1.0\u003c/version\u003e\n  \u003cproperties\u003e\n    \u003cjava.version\u003e17\u003c/java.version\u003e\u003cmaven.compiler.release\u003e17\u003c/maven.compiler.release\u003e\n    \u003cproject.build.sourceEncoding\u003eUTF-8\u003c/project.build.sourceEncoding\u003e\n  \u003c/properties\u003e\n  \u003cdependencies\u003e\n    \u003cdependency\u003e\n      \u003cgroupId\u003eorg.junit.jupiter\u003c/groupId\u003e\u003cartifactId\u003ejunit-jupiter\u003c/artifactId\u003e\n      \u003cversion\u003e6.0.3\u003c/version\u003e\n      \u003cscope\u003etest\u003c/scope\u003e\n    \u003c/dependency\u003e\n  \u003c/dependencies\u003e\n  \u003cbuild\u003e\u003cplugins\u003e\n    \u003cplugin\u003e\u003cgroupId\u003eorg.apache.maven.plugins\u003c/groupId\u003e\u003cartifactId\u003emaven-compiler-plugin\u003c/artifactId\u003e\u003cversion\u003e3.14.1\u003c/version\u003e\u003c/plugin\u003e\n    \u003cplugin\u003e\u003cgroupId\u003eorg.apache.maven.plugins\u003c/groupId\u003e\u003cartifactId\u003emaven-surefire-plugin\u003c/artifactId\u003e\u003cversion\u003e3.5.6\u003c/version\u003e\u003c/plugin\u003e\n  \u003c/plugins\u003e\u003c/build\u003e\n\u003c/project\u003e\n","src/main/java/study/Rules.java":"package study;\n\npublic final class Rules {\n    public record Balance(int left, int borrowed) {}\n\n    public static Balance borrow(int stock, int count) {\n        if (stock \u003c 0 || count \u003c 1 || count \u003e 3) {\n            throw new IllegalArgumentException(\"range\");\n        }\n        if (stock \u003c count) {\n            throw new IllegalStateException(\"insufficient\");\n        }\n        return new Balance(stock - count, count);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(borrow(2, 1));\n    }\n}\n","src/test/java/study/RulesTest.java":"package study;\n\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.CsvSource;\n\nclass RulesTest {\n    @ParameterizedTest\n    @CsvSource({\"2,1,1\", \"2,2,0\", \"3,3,0\", \"10,3,7\"})\n    void keepsBalance(int stock, int count, int expected) {\n        var result = Rules.borrow(stock, count);\n        assertEquals(expected, result.left());\n        assertEquals(stock, result.left() + result.borrowed());\n    }\n\n    @Test\n    void rejectsBadInput() {\n        assertThrows(IllegalArgumentException.class, () -\u003e Rules.borrow(-1, 1));\n        assertThrows(IllegalArgumentException.class, () -\u003e Rules.borrow(2, 0));\n        assertThrows(IllegalArgumentException.class, () -\u003e Rules.borrow(6, 4));\n    }\n\n    @Test\n    void rejectsEmptyShelf() {\n        assertThrows(IllegalStateException.class, () -\u003e Rules.borrow(0, 1));\n    }\n}\n"},"ids":["b0201","b0803"],"no":"01","title":"Java 与 JUnit 先把借阅规则写成可执行的约定","goal":"从源码编译、运行带包名的类，用参数化测试和异常断言给借阅数量划边界。","quality":"实测","proof":"JDK 17、Maven 3.9、JUnit Jupiter 6。运行 main 和六个测试实例","url":"https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/01-java/README.md","body":"\u003cdiv class=\"point-slot\" data-keys=\"b0201\"\u003e\u003c/div\u003e\n\u003cp\u003e安装 JDK 17 与 Maven 3.9，执行 \u003ccode\u003ejava -version\u003c/code\u003e、\u003ccode\u003ejavac -version\u003c/code\u003e、\u003ccode\u003emvn -version\u003c/code\u003e，确认使用同一主版本。先不启动框架，执行以下命令。\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-sh\"\u003ejavac -encoding UTF-8 -d out src/main/java/study/Rules.java\njava -cp out study.Rules\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e应看到 \u003ccode\u003eBalance[left=1, borrowed=1]\u003c/code\u003e。javac 根据 package 把字节码放在 out/study。运行时类路径写包目录的上一级，类名使用 study.Rules，不附 .class。找不到类时先核对当前目录、包名与 -cp。\u003c/p\u003e\n\u003cdiv class=\"file-slot\" data-src=\"src/main/java/study/Rules.java\"\u003e\u003c/div\u003e\n\u003ch2\u003e把状态与变化分开\u003c/h2\u003e\n\u003cp\u003estock 和 count 是调用方传入的 int 值。方法不会改写调用者的库存，返回 record 保存剩余量和本次借出量。用 left() 读取组件。record 在这里仅含基本数值，适合传递这次计算的快照。真实系统仍需要在存储层防止两个调用方基于同一旧值写回。\u003c/p\u003e\n\u003cp\u003e先判断范围，再判断库存。输入 6 和 4 时，即使货架有 6 本，也因超过单次 3 本上限而拒绝。库存 0、请求 1 本是合法格式下的业务冲突。调用方能据此映射不同响应。\u003c/p\u003e\n\u003ch2\u003e用 JUnit 复核六个例子\u003c/h2\u003e\n\u003cdiv class=\"point-slot\" data-keys=\"b0803\"\u003e\u003c/div\u003e\n\u003cdiv class=\"file-slot\" data-src=\"src/test/java/study/RulesTest.java\"\u003e\u003c/div\u003e\n\u003cp\u003e查看 \u003ca href=\"#file/0901/pom.xml\"\u003epom.xml\u003c/a\u003e。Jupiter 依赖放在 test 作用域，Maven 分别编译 src/main/java 和 src/test/java，Surefire 在 test 阶段发现并执行测试。\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-sh\"\u003emvn test\nmvn \"-Dtest=RulesTest#keepsBalance\" test\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e参数化方法四组输入各算一次，另两个 @Test 方法各算一次。结果摘要应为 6，第二条命令只选择四组正常输入。测试既断言结果，又断言守恒关系。assertThrows 接受一段待执行的操作，能检查特定异常类型。断言中的第一个实参是预期，第二个是实际值。不要在测试中照抄生产公式当唯一预期。\u003c/p\u003e\n\u003ch2\u003e刻意改错\u003c/h2\u003e\n\u003cp\u003e在个人副本中把库存判定 \u003ccode\u003estock \u0026lt; count\u003c/code\u003e 改成 \u003ccode\u003estock \u0026lt;= count\u003c/code\u003e，先预测哪些测试会失败。恢复后给负数 count 补一条边界测试。\u003c/p\u003e\n\u003cdetails\u003e\n\u003csummary\u003e核对\u003c/summary\u003e\n\u003cp\u003e四组成功例中，2 借 2 和 3 借 3 应失败，原因是恰好借完被误判。恢复严格小于。补 \u003ccode\u003eassertThrows(IllegalArgumentException.class, () -\u0026gt; Rules.borrow(2, -1))\u003c/code\u003e。再用新测试区分「输入越界」和「数量合法但库存不足」，避免只断言 RuntimeException。\u003c/p\u003e\n\u003c/details\u003e\n\u003cp\u003e\u003ca href=\"https://dev.java/learn/getting-started/\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eJava 编译与运行\u003c/a\u003e · \u003ca href=\"https://dev.java/learn/records/\" rel=\"noreferrer noopener\" target=\"_blank\"\u003e记录类\u003c/a\u003e · \u003ca href=\"https://docs.junit.org/current/writing-tests/parameterized-classes-and-tests.html\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eJUnit 参数化\u003c/a\u003e · \u003ca href=\"https://maven.apache.org/surefire/maven-surefire-plugin/\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eSurefire\u003c/a\u003e\u003c/p\u003e"},"0902":{"id":"0902","topic":"09","folder":"02-servlet","files":{"RunWar.java":"import java.nio.file.Files;\nimport java.nio.file.Path;\nimport org.apache.catalina.startup.Tomcat;\n\npublic class RunWar {\n    public static void main(String[] args) throws Exception {\n        var server = new Tomcat();\n        var base = Files.createDirectories(Path.of(\"local-tomcat\").toAbsolutePath());\n        Files.createDirectories(base.resolve(\"webapps\"));\n        server.setBaseDir(base.toString());\n        server.setPort(args.length == 0 ? 8392 : Integer.parseInt(args[0]));\n        server.getConnector().setProperty(\"address\", \"127.0.0.1\");\n        server.addWebapp(\"/library\", Path.of(\"library.war\").toAbsolutePath().toString());\n        server.start();\n        server.getServer().await();\n    }\n}\n","src/study/BookServlet.java":"package study;\n\nimport jakarta.servlet.ServletException;\nimport jakarta.servlet.annotation.WebServlet;\nimport jakarta.servlet.http.*;\nimport java.io.IOException;\n\n@WebServlet(\"/book\")\npublic class BookServlet extends HttpServlet {\n    @Override\n    protected void doGet(HttpServletRequest req, HttpServletResponse resp)\n            throws IOException, ServletException {\n        String id = req.getParameter(\"id\");\n        if (id == null || !id.matches(\"[1-9][0-9]{0,5}\")) {\n            resp.sendError(400);\n            return;\n        }\n        if (!id.equals(\"1\") \u0026\u0026 !id.equals(\"2\")) {\n            resp.sendError(404);\n            return;\n        }\n        req.setAttribute(\"bookId\", Integer.parseInt(id));\n        req.setAttribute(\"stock\", id.equals(\"1\") ? 2 : 0);\n        req.getRequestDispatcher(\"/WEB-INF/pages/book.jsp\").forward(req, resp);\n    }\n}\n","web/WEB-INF/pages/book.jsp":"\u003c%@ page contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\" %\u003e\n\u003c!doctype html\u003e\u003chtml lang=\"zh-CN\"\u003e\n\u003cmeta charset=\"utf-8\"\u003e\u003ctitle\u003e查询结果\u003c/title\u003e\n\u003ch1\u003e书号 ${requestScope.bookId}\u003c/h1\u003e\n\u003cp\u003e可借 ${requestScope.stock} 本\u003c/p\u003e\n\u003ca href=\"book?id=2\"\u003e查看第二本\u003c/a\u003e\n\u003c/html\u003e\n"},"ids":["b0202","b0203","b0206","b0204","b0205"],"no":"02","title":"Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR","goal":"找到一次请求的上下文路径、Servlet 映射和模板，并区分字节码、容器 API 与部署包。","quality":"实测","proof":"JDK 17、Tomcat 11、本机独立容器。核对 WAR 内容、浏览器操作、400 / 404 和受保护的视图路径","url":"https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md","body":"\u003cdiv class=\"point-slot\" data-keys=\"b0202 b0203\"\u003e\u003c/div\u003e\n\u003cp\u003eJ2EE 是早期企业 Java 平台名称，后来演进为 Java EE、Jakarta EE。阅读历史工程要先确认规范版本。这里练习它延续下来的 Web 模型，使用 Tomcat 11 与 Jakarta Servlet 6.1。旧示例中的 javax.servlet 类和当前 jakarta.servlet 类不能直接混用。Tomcat 提供 Web 容器相关能力，不能由此推断所有 Jakarta EE 规范的服务都已提供。\u003c/p\u003e\n\u003cp\u003e安装 JDK 17 并解压 \u003ca href=\"https://tomcat.apache.org/download-11.cgi\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eTomcat 11 二进制发行包\u003c/a\u003e。把 CATALINA_HOME 设置为该目录。下面只读里面的 lib 与 bin/tomcat-juli.jar，在当前章建立独立运行目录，无需注册系统服务。\u003c/p\u003e\n\u003ch2\u003e先构建，再定位 URL\u003c/h2\u003e\n\u003cdiv class=\"point-slot\" data-keys=\"b0206\"\u003e\u003c/div\u003e\n\u003cp\u003e在 Bash 中使用以下命令。路径中有空格也要保留引号。\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-bash\"\u003ejavac -encoding UTF-8 -cp \"$CATALINA_HOME/lib/*\" -d web/WEB-INF/classes src/study/BookServlet.java\njavac -encoding UTF-8 -cp \"$CATALINA_HOME/lib/*\" -d classes RunWar.java\njar --create --file library.war -C web .\njar --list --file library.war\njava -cp \"classes:$CATALINA_HOME/lib/*:$CATALINA_HOME/bin/tomcat-juli.jar\" RunWar\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003ePowerShell 的等价操作如下。\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-powershell\"\u003ejavac -encoding UTF-8 -cp \"$env:CATALINA_HOME/lib/*\" -d web/WEB-INF/classes src/study/BookServlet.java\njavac -encoding UTF-8 -cp \"$env:CATALINA_HOME/lib/*\" -d classes RunWar.java\njar --create --file library.war -C web .\njar --list --file library.war\njava -cp \"classes;$env:CATALINA_HOME/lib/*;$env:CATALINA_HOME/bin/tomcat-juli.jar\" RunWar\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eWAR 顶层要直接出现 WEB-INF，而非多包一层 web。应用字节码在 WEB-INF/classes，额外应用依赖通常在 WEB-INF/lib。Servlet API 由容器提供。同一进程中，RunWar 用发行包中的类创建监听 127.0.0.1 的容器，把 WAR 挂到 /library。\u003c/p\u003e\n\u003cdiv class=\"file-slot\" data-src=\"RunWar.java\"\u003e\u003c/div\u003e\n\u003cp\u003e访问 \u003ccode\u003ehttp://127.0.0.1:8392/library/book?id=1\u003c/code\u003e。URL 由服务器地址、部署上下文 /library、Servlet 映射 /book 和查询参数组成。若要换端口，在运行命令的 RunWar 后面多传一个可用的端口号。Ctrl+C 停止实验。修改源码后重新打包并重启。\u003c/p\u003e\n\u003ch2\u003e容器处理并发与转发\u003c/h2\u003e\n\u003cdiv class=\"file-slot\" data-src=\"src/study/BookServlet.java\"\u003e\u003c/div\u003e\n\u003cp\u003e容器负责创建和调用 Servlet，并把 GET 交给 doGet。同一实例可能服务并发请求，避免把当前访问者的书号放在实例字段。getParameter 读字符串，校验后 setAttribute 存入本次请求。forward 在服务器内转发，浏览器不会为此再请求一次 JSP，地址栏仍是原路径。换成重定向会产生新请求，旧请求属性不会跟过去。\u003c/p\u003e\n\u003ch2\u003e在原始响应中找到结果\u003c/h2\u003e\n\u003cdiv class=\"point-slot\" data-keys=\"b0204 b0205\"\u003e\u003c/div\u003e\n\u003cdiv class=\"file-slot\" data-src=\"web/WEB-INF/pages/book.jsp\"\u003e\u003c/div\u003e\n\u003cp\u003eJSP 由容器翻译与编译成可执行的服务端代码。表达式从 requestScope 读取已验证的整数，浏览器收到的是 HTML，关闭 JavaScript 也能读到「可借 2 本」。JSP 表达式语言不自动保证任意上下文的安全转义。若添加可变标题，应按输出场景编码，不要直接输出未处理的用户输入。\u003c/p\u003e\n\u003cp\u003e分别试 id=2、id=9、id=x。预期 200 且可借 0 本、404、400。直接访问 \u003ccode\u003e/library/WEB-INF/pages/book.jsp\u003c/code\u003e 应被容器拒绝。这有助于分清入口与内部视图。若首次访问为 500，先读本机日志，确认 JSP 编译器、Java 版本和视图路径。\u003c/p\u003e\n\u003ch2\u003e自己改\u003c/h2\u003e\n\u003cp\u003e把入口换成 \u003ccode\u003e/books/details\u003c/code\u003e，页面上切换书号的链接仍要能工作。请求处理时怎么生成与任意上下文兼容的链接？\u003c/p\u003e\n\u003cdetails\u003e\n\u003csummary\u003e验收办法\u003c/summary\u003e\n\u003cp\u003e改 WebServlet 注解。链接由当前上下文路径和 /books/details?id=2 组成，JSP 可从 \u003ccode\u003epageContext.request.contextPath\u003c/code\u003e 读取上下文路径。重新构建，分别在 /library 和修改后另一个上下文下从 1 点到 2。不要把 /library 固定在视图中，也不要把 WEB-INF 设成公开入口。\u003c/p\u003e\n\u003c/details\u003e\n\u003cp\u003e\u003ca href=\"https://jakarta.ee/specifications/servlet/6.1/\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eServlet 6.1\u003c/a\u003e · \u003ca href=\"https://jakarta.ee/specifications/pages/\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eJakarta Pages\u003c/a\u003e · \u003ca href=\"https://tomcat.apache.org/tomcat-11.0-doc/appdev/deployment.html\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eTomcat 部署\u003c/a\u003e · \u003ca href=\"https://tomcat.apache.org/tomcat-11.0-doc/api/org/apache/catalina/startup/Tomcat.html\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eTomcat 嵌入式 API\u003c/a\u003e\u003c/p\u003e"},"0903":{"id":"0903","topic":"09","folder":"03-spring","files":{"pom.xml":"\u003cproject xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\"\u003e\n  \u003cmodelVersion\u003e4.0.0\u003c/modelVersion\u003e\n  \u003cgroupId\u003estudy\u003c/groupId\u003e\u003cartifactId\u003espring-components\u003c/artifactId\u003e\u003cversion\u003e1.0\u003c/version\u003e\n  \u003cproperties\u003e\n    \u003cjava.version\u003e17\u003c/java.version\u003e\u003cmaven.compiler.release\u003e17\u003c/maven.compiler.release\u003e\n    \u003cproject.build.sourceEncoding\u003eUTF-8\u003c/project.build.sourceEncoding\u003e\n  \u003c/properties\u003e\n  \u003cdependencies\u003e\n    \u003cdependency\u003e\n      \u003cgroupId\u003eorg.springframework\u003c/groupId\u003e\u003cartifactId\u003espring-context\u003c/artifactId\u003e\n      \u003cversion\u003e7.0.11\u003c/version\u003e\n    \u003c/dependency\u003e\n    \u003cdependency\u003e\n      \u003cgroupId\u003eorg.aspectj\u003c/groupId\u003e\u003cartifactId\u003easpectjweaver\u003c/artifactId\u003e\n      \u003cversion\u003e1.9.27\u003c/version\u003e\n    \u003c/dependency\u003e\n    \u003cdependency\u003e\n      \u003cgroupId\u003eorg.junit.jupiter\u003c/groupId\u003e\u003cartifactId\u003ejunit-jupiter\u003c/artifactId\u003e\n      \u003cversion\u003e6.0.3\u003c/version\u003e\n      \u003cscope\u003etest\u003c/scope\u003e\n    \u003c/dependency\u003e\n  \u003c/dependencies\u003e\n  \u003cbuild\u003e\u003cplugins\u003e\n    \u003cplugin\u003e\u003cgroupId\u003eorg.apache.maven.plugins\u003c/groupId\u003e\u003cartifactId\u003emaven-compiler-plugin\u003c/artifactId\u003e\u003cversion\u003e3.14.1\u003c/version\u003e\u003c/plugin\u003e\n    \u003cplugin\u003e\u003cgroupId\u003eorg.apache.maven.plugins\u003c/groupId\u003e\u003cartifactId\u003emaven-surefire-plugin\u003c/artifactId\u003e\u003cversion\u003e3.5.6\u003c/version\u003e\u003c/plugin\u003e\n  \u003c/plugins\u003e\u003c/build\u003e\n\u003c/project\u003e\n","src/main/java/study/Wiring.java":"package study;\n\nimport java.util.concurrent.atomic.AtomicInteger;\nimport org.aspectj.lang.ProceedingJoinPoint;\nimport org.aspectj.lang.annotation.Around;\nimport org.aspectj.lang.annotation.Aspect;\nimport org.springframework.context.annotation.*;\n\n@Configuration(proxyBeanMethods = false)\n@EnableAspectJAutoProxy\npublic class Wiring {\n    public interface Stock {\n        int left(int id);\n    }\n\n    public static class Shelf {\n        private final Stock stock;\n        public Shelf(Stock stock) { this.stock = stock; }\n\n        public int left(int id) { return stock.left(id); }\n\n        public int twice(int id) { return left(id) + left(id); }\n    }\n\n    @Aspect\n    public static class Trace {\n        private final AtomicInteger total = new AtomicInteger();\n\n        @Around(\"bean(shelf) \u0026\u0026 execution(public int *(..))\")\n        public Object count(ProceedingJoinPoint point) throws Throwable {\n            total.incrementAndGet();\n            return point.proceed();\n        }\n\n        public int calls() { return total.get(); }\n    }\n\n    @Bean Stock stock() { return id -\u003e id == 1 ? 2 : 0; }\n    @Bean Shelf shelf(Stock source) { return new Shelf(source); }\n    @Bean Trace trace() { return new Trace(); }\n}\n","src/test/java/study/WiringTest.java":"package study;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.context.annotation.AnnotationConfigApplicationContext;\nimport static org.junit.jupiter.api.Assertions.*;\n\nclass WiringTest {\n    @Test void pureConstructor() {\n        var shelf = new Wiring.Shelf(id -\u003e 8);\n        assertEquals(8, shelf.left(1));\n    }\n\n    @Test void throughContainer() {\n        try (var ctx = new AnnotationConfigApplicationContext(Wiring.class)) {\n            var shelf = ctx.getBean(Wiring.Shelf.class);\n            var trace = ctx.getBean(Wiring.Trace.class);\n            assertSame(shelf, ctx.getBean(\"shelf\"));\n            assertEquals(2, shelf.left(1));\n            assertEquals(1, trace.calls());\n            assertEquals(4, shelf.twice(1));\n            assertEquals(2, trace.calls());\n            var direct = new Wiring.Shelf(ctx.getBean(Wiring.Stock.class));\n            assertEquals(2, direct.left(1));\n            assertEquals(2, trace.calls());\n        }\n    }\n}\n"},"ids":["b0301","b0302","b0303","b0304","b0305"],"no":"03","title":"不启动 Web 服务，先弄清 Spring 容器究竟做了什么","goal":"会注册 Bean，沿构造器解释依赖来源，用精确计数检查哪些方法经过切面。","quality":"实测","proof":"Spring Framework 7、AspectJ 注解和 JUnit。对照手工构造、容器代理和内部调用","url":"https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/03-spring/README.md","body":"\u003cdiv class=\"point-slot\" data-keys=\"b0301 b0302 b0303 b0304\"\u003e\u003c/div\u003e\n\u003cp\u003e在本目录执行 \u003ccode\u003emvn test\u003c/code\u003e。第二个测试会调用 left，再调用内部两次用 left 的 twice，最后自己 new 一个 Shelf。先在纸上猜测 trace 的最终值。示例只引入 \u003ca href=\"#file/0903/pom.xml\"\u003eSpring Context 和切面依赖\u003c/a\u003e，没有 Web 服务器和数据库。\u003c/p\u003e\n\u003cdiv class=\"file-slot\" data-src=\"src/main/java/study/Wiring.java\"\u003e\u003c/div\u003e\n\u003ch2\u003e分三步装配\u003c/h2\u003e\n\u003col\u003e\n\u003cli\u003eStock 描述“如何取得库存”。Shelf 构造器要求提供一个 Stock，因此可以直接传 \u003ccode\u003eid -\u0026gt; 8\u003c/code\u003e 测试。即使调用者手工装配，也已经在使用构造器依赖注入。\u003c/li\u003e\n\u003cli\u003e@Configuration 提供 Bean 定义。容器先知道 stock 的类型与创建方法，创建 shelf 时会为工厂方法的 Stock 参数找候选对象。这里由配置统一决定具体实现，业务对象只依赖接口。这是控制反转在对象创建上的一种体现。\u003c/li\u003e\n\u003cli\u003eAnnotationConfigApplicationContext 读取定义、创建对象并管理生命周期。默认单例范围是一个容器中该 Bean 定义对应的单例。用 assertSame 比较按名称与类型取得的引用。离开 try 块时关闭容器。\u003c/li\u003e\n\u003c/ol\u003e\n\u003cp\u003e若第二个实现也声明成 Stock，注入可能出现候选歧义。可在工厂方法参数上使用 \u003ccode\u003e@Qualifier(\"stock\")\u003c/code\u003e 或将一种实现标为 @Primary，并写测试表明实际拿到了哪一个。注意本例关闭配置类方法代理，工厂之间应通过参数注入，直接调用另一个工厂方法可能创建额外对象。\u003c/p\u003e\n\u003ch2\u003e数清 AOP 边界\u003c/h2\u003e\n\u003cdiv class=\"point-slot\" data-keys=\"b0305\"\u003e\u003c/div\u003e\n\u003cdiv class=\"file-slot\" data-src=\"src/test/java/study/WiringTest.java\"\u003e\u003c/div\u003e\n\u003cp\u003e@EnableAspectJAutoProxy 使匹配到的 Spring Bean 可以由代理包装。切点限定名为 shelf 且返回 int 的公开方法。环绕通知在调用前累加一次，再用 proceed 继续执行并返回真实结果。这里度量的是尝试次数，失败时也已计入。用 AtomicInteger 保证计数更新的原子性，它不会替业务数据提供事务。\u003c/p\u003e\n\u003cdiv class=\"table-scroll\" tabindex=\"0\"\u003e\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth\u003e操作\u003c/th\u003e\n\u003cth\u003e方法结果\u003c/th\u003e\n\u003cth\u003e累计通知\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd\u003e代理的 left(1)\u003c/td\u003e\n\u003ctd\u003e2\u003c/td\u003e\n\u003ctd\u003e1\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003e代理的 twice(1)\u003c/td\u003e\n\u003ctd\u003e4\u003c/td\u003e\n\u003ctd\u003e2\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003e手工创建对象再调 left(1)\u003c/td\u003e\n\u003ctd\u003e2\u003c/td\u003e\n\u003ctd\u003e2\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\u003c/div\u003e\n\u003cp\u003etwice 里的两次 left 是目标对象自身内部调用，没有再从外面经过代理。直接 new 的对象也没有代理。遇到声明式事务或计时切面“看起来不工作”，先核对引用来源、切点范围、方法是否可代理和调用方向。若要独立增强内部工作，通常可抽成另一个受容器管理的协作对象。\u003c/p\u003e\n\u003ch2\u003e动手改\u003c/h2\u003e\n\u003cp\u003e把计数从「尝试」改成「成功返回」。让数据源在书号无效时抛异常，验证调用方仍然能捕获原异常。\u003c/p\u003e\n\u003cdetails\u003e\n\u003csummary\u003e参考验收\u003c/summary\u003e\n\u003cp\u003e改为先 \u003ccode\u003eObject answer = point.proceed()\u003c/code\u003e，再增加成功次数并返回 answer。给 stock 的实现补无效书号分支，按成功、失败、成功顺序直接经代理调用。计数应为 2，失败方法不能悄悄返回 0。若还要收集耗时，把结束时间放在 finally 中，这样失败请求也能留下耗时。\u003c/p\u003e\n\u003c/details\u003e\n\u003cp\u003e\u003ca href=\"https://docs.spring.io/spring-framework/reference/core/beans/introduction.html\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eSpring IoC\u003c/a\u003e · \u003ca href=\"https://docs.spring.io/spring-framework/reference/core/beans/dependencies.html\" rel=\"noreferrer noopener\" target=\"_blank\"\u003e依赖\u003c/a\u003e · \u003ca href=\"https://docs.spring.io/spring-framework/reference/core/aop/proxying.html\" rel=\"noreferrer noopener\" target=\"_blank\"\u003e代理与内部调用\u003c/a\u003e\u003c/p\u003e"},"0904":{"id":"0904","topic":"09","folder":"04-mvc","files":{"pom.xml":"\u003cproject xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\"\u003e\n  \u003cmodelVersion\u003e4.0.0\u003c/modelVersion\u003e\n  \u003cparent\u003e\n    \u003cgroupId\u003eorg.springframework.boot\u003c/groupId\u003e\n    \u003cartifactId\u003espring-boot-starter-parent\u003c/artifactId\u003e\u003cversion\u003e4.0.10\u003c/version\u003e\n    \u003crelativePath/\u003e\n  \u003c/parent\u003e\n  \u003cgroupId\u003estudy\u003c/groupId\u003e\u003cartifactId\u003ebook-http\u003c/artifactId\u003e\u003cversion\u003e1.0\u003c/version\u003e\n  \u003cproperties\u003e\n    \u003cjava.version\u003e17\u003c/java.version\u003e\u003cmaven.compiler.release\u003e17\u003c/maven.compiler.release\u003e\n    \u003cproject.build.sourceEncoding\u003eUTF-8\u003c/project.build.sourceEncoding\u003e\n  \u003c/properties\u003e\n  \u003cdependencies\u003e\n    \u003cdependency\u003e\n      \u003cgroupId\u003eorg.springframework.boot\u003c/groupId\u003e\u003cartifactId\u003espring-boot-starter-webmvc\u003c/artifactId\u003e\n    \u003c/dependency\u003e\n    \u003cdependency\u003e\n      \u003cgroupId\u003eorg.springframework.boot\u003c/groupId\u003e\u003cartifactId\u003espring-boot-starter-webmvc-test\u003c/artifactId\u003e\n      \u003cscope\u003etest\u003c/scope\u003e\n    \u003c/dependency\u003e\n  \u003c/dependencies\u003e\n  \u003cbuild\u003e\u003cplugins\u003e\u003cplugin\u003e\n    \u003cgroupId\u003eorg.springframework.boot\u003c/groupId\u003e\u003cartifactId\u003espring-boot-maven-plugin\u003c/artifactId\u003e\n  \u003c/plugin\u003e\u003c/plugins\u003e\u003c/build\u003e\n\u003c/project\u003e\n","src/main/java/study/Api.java":"package study;\n\nimport java.util.NoSuchElementException;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.*;\n\n@RestController\n@RequestMapping(\"/api/books\")\npublic class Api {\n    private final Inventory inventory;\n    public Api(Inventory inventory) { this.inventory = inventory; }\n\n    public record Request(int count) {}\n    public record Stock(int id, int left) {}\n    public record Problem(String error) {}\n\n    @GetMapping(\"/{id}\")\n    public Stock read(@PathVariable(\"id\") int id) {\n        return new Stock(id, inventory.left(id));\n    }\n\n    @PostMapping(\"/{id}/borrow\")\n    public Stock borrow(@PathVariable(\"id\") int id, @RequestBody Request body) {\n        return new Stock(id, inventory.borrow(id, body.count()));\n    }\n\n    @ExceptionHandler(NoSuchElementException.class)\n    @ResponseStatus(HttpStatus.NOT_FOUND)\n    public Problem missing() { return new Problem(\"missing\"); }\n\n    @ExceptionHandler(IllegalArgumentException.class)\n    @ResponseStatus(HttpStatus.BAD_REQUEST)\n    public Problem invalid() { return new Problem(\"count must be 1..3\"); }\n\n    @ExceptionHandler(IllegalStateException.class)\n    @ResponseStatus(HttpStatus.CONFLICT)\n    public Problem conflict() { return new Problem(\"not enough copies\"); }\n}\n","src/main/java/study/Books.java":"package study;\n\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class Books {\n    public static void main(String[] args) {\n        SpringApplication.run(Books.class, args);\n    }\n}\n","src/main/java/study/Inventory.java":"package study;\n\nimport java.util.HashMap;\nimport java.util.Map;\nimport java.util.NoSuchElementException;\nimport org.springframework.stereotype.Service;\n\n@Service\npublic class Inventory {\n    private final Map\u003cInteger, Integer\u003e stock = new HashMap\u003c\u003e(Map.of(1, 2, 2, 0));\n\n    public synchronized int left(int id) {\n        var n = stock.get(id);\n        if (n == null) throw new NoSuchElementException();\n        return n;\n    }\n\n    public synchronized int borrow(int id, int count) {\n        if (count \u003c 1 || count \u003e 3) throw new IllegalArgumentException();\n        int n = left(id);\n        if (n \u003c count) throw new IllegalStateException();\n        stock.put(id, n - count);\n        return n - count;\n    }\n}\n","src/main/resources/application.properties":"server.address=127.0.0.1\nserver.port=8394\nspring.application.name=book-http\n","src/test/java/study/ApiTest.java":"package study;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport org.springframework.test.web.servlet.setup.MockMvcBuilders;\nimport org.springframework.web.context.WebApplicationContext;\nimport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;\nimport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;\n\n@SpringBootTest\nclass ApiTest {\n    @Autowired WebApplicationContext context;\n\n    @Test void borrowThroughMvc() throws Exception {\n        var mvc = MockMvcBuilders.webAppContextSetup(context).build();\n        String path = \"/api/books/1/borrow\";\n        mvc.perform(get(\"/api/books/9\")).andExpect(status().isNotFound());\n        mvc.perform(post(path).contentType(\"application/json\").content(\"{\\\"count\\\":0}\"))\n            .andExpect(status().isBadRequest());\n        mvc.perform(post(path).contentType(\"application/json\").content(\"{\\\"count\\\":2}\"))\n            .andExpect(status().isOk()).andExpect(jsonPath(\"$.left\").value(0));\n        mvc.perform(post(path).contentType(\"application/json\").content(\"{\\\"count\\\":1}\"))\n            .andExpect(status().isConflict());\n        mvc.perform(get(\"/api/books/1\")).andExpect(jsonPath(\"$.left\").value(0));\n    }\n}\n"},"ids":["b0307","b0308","b0306"],"no":"04","title":"用 Spring MVC 和 Spring Boot 暴露可测试的借阅接口","goal":"能按一次 HTTP 请求定位控制器、构造注入、服务规则与响应序列化，并打包启动。","quality":"实测","proof":"Spring Boot 4.0、MockMvc、独立可执行 JAR。验证状态码、响应体、扣减后再读和运行时端口覆盖","url":"https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/04-mvc/README.md","body":"\u003cdiv class=\"point-slot\" data-keys=\"b0307 b0308\"\u003e\u003c/div\u003e\n\u003cp\u003e在本目录使用 JDK 17 和 Maven 3.9，初次构建需要下载依赖。运行 \u003ccode\u003emvn package\u003c/code\u003e。测试通过后，执行 \u003ccode\u003ejava -jar target/book-http-1.0.jar\u003c/code\u003e。服务使用 \u003ca href=\"#file/0904/src/main/resources/application.properties\"\u003eapplication.properties\u003c/a\u003e 中的 127.0.0.1 和 8394。终端 Ctrl+C 结束。再执行 \u003ccode\u003ejava -jar target/book-http-1.0.jar --server.port=8395\u003c/code\u003e，验证命令行覆盖。\u003c/p\u003e\n\u003cdiv class=\"file-slot\" data-src=\"src/main/java/study/Books.java\"\u003e\u003c/div\u003e\n\u003cp\u003e\u003ca href=\"#file/0904/pom.xml\"\u003e构建文件\u003c/a\u003e 声明 Web MVC starter 与 Boot 打包插件。SpringApplication 创建应用上下文，自动配置会根据类路径和现有 Bean 等条件决定是否提供默认实现，内嵌服务器随应用启动。主类放在 study 根包，常规扫描便能找到子包组件。若把控制器移出扫描路径，启动成功也可能找不到路由。可临时传 \u003ccode\u003e--debug\u003c/code\u003e 查看条件评估报告。\u003c/p\u003e\n\u003ch2\u003e从路由一路跟到库存\u003c/h2\u003e\n\u003cdiv class=\"point-slot\" data-keys=\"b0306\"\u003e\u003c/div\u003e\n\u003cdiv class=\"file-slot\" data-src=\"src/main/java/study/Inventory.java\"\u003e\u003c/div\u003e\n\u003cdiv class=\"file-slot\" data-src=\"src/main/java/study/Api.java\"\u003e\u003c/div\u003e\n\u003cp\u003eDispatcherServlet 将请求交给匹配的方法。类上的公共路径和方法上的相对路径组合成完整 URL。@PathVariable 转换路径变量，@RequestBody 交给消息转换器处理 JSON，@RestController 让返回值写入响应体。单一构造器表达 Inventory 依赖。服务只判断数量与库存，不依赖 HTTP 类型。控制器把三类业务异常转换成具体状态码。大型应用宜定义更精确的异常类型，并把共享映射放到统一异常处理器。\u003c/p\u003e\n\u003cp\u003e在 Bash 中按顺序运行以下命令。Windows PowerShell 7 也可把 curl 换成 curl.exe。切换端口时同步修改 URL。\u003c/p\u003e\n\u003cpre\u003e\u003ccode class=\"language-sh\"\u003ecurl -i http://127.0.0.1:8394/api/books/1\ncurl -i -H 'Content-Type: application/json' -d '{\"count\":2}' http://127.0.0.1:8394/api/books/1/borrow\ncurl -i -H 'Content-Type: application/json' -d '{\"count\":1}' http://127.0.0.1:8394/api/books/1/borrow\ncurl -i http://127.0.0.1:8394/api/books/9\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e依次应为 200 且 left 2、200 且 left 0、409、404。传 count 0 返回 400。若得到 415，检查请求 Content-Type。若连接失败，先查进程和端口，别先改控制器映射。synchronized 在同一服务实例内串行化操作，不保护多进程的共同库存，服务重启也会重新初始化。\u003c/p\u003e\n\u003ch2\u003e进程内与真实 HTTP 的区别\u003c/h2\u003e\n\u003cdiv class=\"file-slot\" data-src=\"src/test/java/study/ApiTest.java\"\u003e\u003c/div\u003e\n\u003cp\u003eMockMvc 使用真正的 MVC 映射和应用上下文，却没有实际监听端口。它能验证请求绑定、状态码和 JSON 字段。仍需要启动打包产物检查端口、配置与真实 HTTP。测试里有状态顺序，若拆分多个方法，请为每个用例准备独立状态，不能依靠测试运行顺序。\u003c/p\u003e\n\u003ch2\u003e练习\u003c/h2\u003e\n\u003cp\u003e新增 \u003ccode\u003eGET /api/books/1/availability?count=2\u003c/code\u003e，只预估能否借阅，不扣库存。未知书仍返回 404。写两次查询和一次真实借阅来证明查询没有副作用。\u003c/p\u003e\n\u003cdetails\u003e\n\u003csummary\u003e参考思路\u003c/summary\u003e\n\u003cp\u003e用 @RequestParam 接收 count，复用范围规则，取一次 left 后比较。新建只包含 id、requested 与 available 的响应类型。按「预计借 2 → 再预计借 2 → 真借 2 → 再预计借 1」顺序测试，前三次允许，最后一次不可借。预估无法替代写入侧再次判断。\u003c/p\u003e\n\u003c/details\u003e\n\u003cp\u003e\u003ca href=\"https://docs.spring.io/spring-boot/4.0/reference/using/build-systems.html\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eBoot 构建\u003c/a\u003e · \u003ca href=\"https://docs.spring.io/spring-boot/reference/using/auto-configuration.html\" rel=\"noreferrer noopener\" target=\"_blank\"\u003e自动配置\u003c/a\u003e · \u003ca href=\"https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods.html\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eMVC 方法参数与结果\u003c/a\u003e · \u003ca href=\"https://docs.spring.io/spring-framework/reference/testing/mockmvc.html\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eMockMvc\u003c/a\u003e\u003c/p\u003e"},"0905":{"id":"0905","topic":"09","folder":"05-data","files":{"pom.xml":"\u003cproject xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\"\u003e\n  \u003cmodelVersion\u003e4.0.0\u003c/modelVersion\u003e\n  \u003cparent\u003e\n    \u003cgroupId\u003eorg.springframework.boot\u003c/groupId\u003e\n    \u003cartifactId\u003espring-boot-starter-parent\u003c/artifactId\u003e\u003cversion\u003e4.0.10\u003c/version\u003e\n    \u003crelativePath/\u003e\n  \u003c/parent\u003e\n  \u003cgroupId\u003estudy\u003c/groupId\u003e\u003cartifactId\u003edata-boundaries\u003c/artifactId\u003e\u003cversion\u003e1.0\u003c/version\u003e\n  \u003cproperties\u003e\n    \u003cjava.version\u003e17\u003c/java.version\u003e\u003cmaven.compiler.release\u003e17\u003c/maven.compiler.release\u003e\n    \u003cproject.build.sourceEncoding\u003eUTF-8\u003c/project.build.sourceEncoding\u003e\n  \u003c/properties\u003e\n  \u003cdependencies\u003e\n    \u003cdependency\u003e\n      \u003cgroupId\u003eorg.springframework.boot\u003c/groupId\u003e\u003cartifactId\u003espring-boot-starter-data-jpa\u003c/artifactId\u003e\n    \u003c/dependency\u003e\n    \u003cdependency\u003e\n      \u003cgroupId\u003eorg.mybatis.spring.boot\u003c/groupId\u003e\u003cartifactId\u003emybatis-spring-boot-starter\u003c/artifactId\u003e\n      \u003cversion\u003e4.0.1\u003c/version\u003e\n    \u003c/dependency\u003e\n    \u003cdependency\u003e\n      \u003cgroupId\u003ecom.h2database\u003c/groupId\u003e\u003cartifactId\u003eh2\u003c/artifactId\u003e\n      \u003cscope\u003eruntime\u003c/scope\u003e\n    \u003c/dependency\u003e\n    \u003cdependency\u003e\n      \u003cgroupId\u003eorg.springframework.boot\u003c/groupId\u003e\u003cartifactId\u003espring-boot-starter-test\u003c/artifactId\u003e\n      \u003cscope\u003etest\u003c/scope\u003e\n    \u003c/dependency\u003e\n  \u003c/dependencies\u003e\n\u003c/project\u003e\n","src/main/java/study/Book.java":"package study;\n\nimport jakarta.persistence.Entity;\nimport jakarta.persistence.Id;\nimport jakarta.persistence.Table;\nimport jakarta.persistence.Version;\n\n@Entity\n@Table(name = \"catalog_book\")\npublic class Book {\n    @Id private Integer id;\n    private int stock;\n    @Version private Long revision;\n\n    protected Book() {}\n    public Book(int id, int stock) {\n        this.id = id;\n        this.stock = stock;\n    }\n    public int left() { return stock; }\n    public Long revision() { return revision; }\n    public void restock() { stock++; }\n}\n","src/main/java/study/Library.java":"package study;\n\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class Library {}\n","src/main/java/study/StockMapper.java":"package study;\n\nimport org.apache.ibatis.annotations.*;\n\n@Mapper\npublic interface StockMapper {\n    @Select(\"SELECT stock FROM catalog_book WHERE id = #{id}\")\n    Integer left(@Param(\"id\") int id);\n\n    @Update(\"\"\"\n        UPDATE catalog_book SET stock = stock - 1, revision = revision + 1\n        WHERE id = #{id} AND stock \u003e 0 AND revision = #{version}\n        \"\"\")\n    int borrow(@Param(\"id\") int id, @Param(\"version\") long version);\n}\n","src/main/resources/application.properties":"spring.datasource.url=jdbc:h2:mem:library;DB_CLOSE_DELAY=-1\nspring.jpa.hibernate.ddl-auto=create-drop\nspring.jpa.show-sql=true\nspring.jpa.open-in-view=false\n","src/test/java/study/DataTest.java":"package study;\n\nimport jakarta.persistence.EntityManager;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport org.springframework.transaction.support.TransactionTemplate;\nimport static org.junit.jupiter.api.Assertions.*;\n\n@SpringBootTest\nclass DataTest {\n    @Autowired EntityManager em;\n    @Autowired StockMapper mapper;\n    @Autowired TransactionTemplate tx;\n\n    @Test void readAndChange() {\n        tx.executeWithoutResult(status -\u003e {\n            Book book = new Book(1, 2);\n            em.persist(book);\n            em.flush();\n            assertEquals(2, mapper.left(1));\n            long version = book.revision();\n            assertEquals(1, mapper.borrow(1, version));\n            assertEquals(0, mapper.borrow(1, version));\n            assertSame(book, em.find(Book.class, 1));\n            assertEquals(2, book.left());\n            em.refresh(book);\n            assertEquals(1, book.left());\n            assertEquals(version + 1, book.revision());\n            book.restock();\n            em.flush();\n        });\n        assertEquals(2, mapper.left(1));\n    }\n\n    @Test void rollbackIsShared() {\n        tx.executeWithoutResult(status -\u003e {\n            Book book = new Book(2, 1);\n            em.persist(book);\n            em.flush();\n            assertEquals(1, mapper.borrow(2, book.revision()));\n            assertEquals(0, mapper.left(2));\n            status.setRollbackOnly();\n        });\n        assertNull(mapper.left(2));\n    }\n}\n"},"ids":["b0701","b0702","b0703"],"no":"05","title":"Hibernate 和 MyBatis 访问同一张表，为什么读到两个库存","goal":"能识别实体状态、SQL 影响行数与事务提交三类证据，避免把内存对象当作数据库最新状态。","quality":"实测","proof":"Spring Boot 4.0、Hibernate 7、MyBatis 4.0 系列启动器及内存 H2。验证版本冲突、刷新与跨访问方式回滚","url":"https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/05-data/README.md","body":"\u003cdiv class=\"point-slot\" data-keys=\"b0701 b0702\"\u003e\u003c/div\u003e\n\u003cp\u003e运行 \u003ccode\u003emvn test\u003c/code\u003e。本章入口是 \u003ca href=\"#file/0905/src/test/java/study/DataTest.java\"\u003e两个集成测试\u003c/a\u003e，无需启动服务器。Spring Boot 读取 \u003ca href=\"#file/0905/src/main/java/study/Library.java\"\u003e启动配置\u003c/a\u003e 和 \u003ca href=\"#file/0905/pom.xml\"\u003e依赖\u003c/a\u003e，为同一 H2 数据源配置 JPA 与 MyBatis。H2 只用于当前实验，不能据此判断生产数据库的并发、方言或锁行为。\u003c/p\u003e\n\u003cdiv class=\"file-slot\" data-src=\"src/main/resources/application.properties\"\u003e\u003c/div\u003e\n\u003cp\u003e配置的 create-drop 会建表并在环境结束时清理，\u003cstrong\u003e仅在独立内存库使用\u003c/strong\u003e。实际项目用受控迁移，不要替换成生产连接。打开 show-sql 看 Hibernate 发出的语句。MyBatis 的 SQL 在接口上，不能只数 Hibernate 的日志推测总查询数。\u003c/p\u003e\n\u003ch2\u003e对象到数据库\u003c/h2\u003e\n\u003cdiv class=\"file-slot\" data-src=\"src/main/java/study/Book.java\"\u003e\u003c/div\u003e\n\u003cp\u003eJPA 是持久化 API，Hibernate 在这里负责具体实现。映射把 Java 类、主键和字段关联到表与列。new 得到普通对象，persist 使实体受当前持久化上下文管理，flush 把待同步的 SQL 发给数据库，事务仍可回滚。受管对象上的 restock 改变字段，Hibernate 会在同步时检查变化并写入。@Version 让更新携带并发控制依据。\u003c/p\u003e\n\u003ch2\u003e直接写 SQL 的责任\u003c/h2\u003e\n\u003cdiv class=\"point-slot\" data-keys=\"b0703\"\u003e\u003c/div\u003e\n\u003cdiv class=\"file-slot\" data-src=\"src/main/java/study/StockMapper.java\"\u003e\u003c/div\u003e\n\u003cp\u003e@Mapper 让框架为接口建立代理。#{id} 等参数通过预编译绑定，@Param 让方法参数与占位符对应。left 返回可空 Integer，用 null 表示未命中，0 表示记录存在但没有库存。borrow 返回受影响的行数，把主键、库存大于零、版本匹配放在同一条 UPDATE 中，并显式增加版本。直接 SQL 写入不会自动套用 Hibernate 实体上的版本逻辑。\u003c/p\u003e\n\u003ch2\u003e先预测每一步再跑测试\u003c/h2\u003e\n\u003cdiv class=\"file-slot\" data-src=\"src/test/java/study/DataTest.java\"\u003e\u003c/div\u003e\n\u003cdiv class=\"table-scroll\" tabindex=\"0\"\u003e\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth\u003e顺序\u003c/th\u003e\n\u003cth\u003e观察到的事实\u003c/th\u003e\n\u003cth\u003e为什么\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd\u003e新对象持久化并 flush\u003c/td\u003e\n\u003ctd\u003emapper 读到 2\u003c/td\u003e\n\u003ctd\u003e同一事务内 SQL 已可见\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003e用当前版本借一本\u003c/td\u003e\n\u003ctd\u003e更新 1 行，库中剩 1\u003c/td\u003e\n\u003ctd\u003e库存和版本条件通过\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003e用旧版本再借\u003c/td\u003e\n\u003ctd\u003e更新 0 行\u003c/td\u003e\n\u003ctd\u003e版本已变化\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eem.find 后读原对象\u003c/td\u003e\n\u003ctd\u003e仍为 2\u003c/td\u003e\n\u003ctd\u003e上下文复用同一实体，外部 SQL 没改它\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003erefresh 后再读\u003c/td\u003e\n\u003ctd\u003e变为 1，版本也更新\u003c/td\u003e\n\u003ctd\u003e从数据库刷新状态\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003erestock 并提交\u003c/td\u003e\n\u003ctd\u003e新查询得到 2\u003c/td\u003e\n\u003ctd\u003e脏检查同步受管变更\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\u003c/div\u003e\n\u003cp\u003eTransactionTemplate 界定事务边界。第二个测试在事务里先插入再扣至 0，随后标记回滚。退出后查询应为 null，连最初的插入也撤销了。若连接或事务管理器并不共享，观察结果可能不同。混用两个访问层时还要注意 MyBatis 自身的会话缓存和 flush 顺序。refresh 会覆盖实体内未保存的变更，不能无条件调用。\u003c/p\u003e\n\u003ch2\u003e自己改写\u003c/h2\u003e\n\u003cp\u003e将借阅数改成参数 count，要求单次 1 至 3 本。写一个库存不够与一个版本过期的例子。若两个都影响 0 行，能否直接告诉用户“一定是库存不足”？\u003c/p\u003e\n\u003cdetails\u003e\n\u003csummary\u003e参考修改\u003c/summary\u003e\n\u003cp\u003e在应用层先限制 count。SQL 改成 \u003ccode\u003estock = stock - #{count}\u003c/code\u003e 并增加 \u003ccode\u003estock \u0026gt;= #{count}\u003c/code\u003e，保留版本谓词与版本递增。测试初始 2 借 3 失败、初始 2 借 1 成功、旧版本再借 1 失败。0 行也可能来自记录不存在或版本不匹配。可重新读取并按业务决定提示与重试，避免重复写出已生效的借阅。\u003c/p\u003e\n\u003c/details\u003e\n\u003cp\u003e\u003ca href=\"https://docs.hibernate.org/orm/7.2/userguide/html_single/Hibernate_User_Guide.html\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eHibernate 用户指南\u003c/a\u003e · \u003ca href=\"https://mybatis.org/mybatis-3/java-api.html\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eMyBatis Java API\u003c/a\u003e · \u003ca href=\"https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eMyBatis 与 Spring Boot\u003c/a\u003e · \u003ca href=\"https://docs.spring.io/spring-framework/reference/data-access/transaction/programmatic.html\" rel=\"noreferrer noopener\" target=\"_blank\"\u003eSpring 编程式事务\u003c/a\u003e\u003c/p\u003e"}},"terms":{"b0201":{"id":"b0201","child":"0901","title":"Java","short":"Java","links":[["docs.oracle.com · 1","https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html"],["docs.oracle.com · 2","https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html"]],"alias":"","a":"Java 是静态类型编程语言，也有配套的开发和运行平台。常规构建中，编译器将源文件编译为字节码，兼容的 Java 虚拟机负责执行。","e":"对包含主方法且未声明包名的 \u003ccode\u003eBookApp.java\u003c/code\u003e 执行 \u003ccode\u003ejavac BookApp.java\u003c/code\u003e，再在相同目录执行 \u003ccode\u003ejava BookApp\u003c/code\u003e 运行。","h":"跨平台仍有版本前提。面向较新 JDK 编译的类可能超出旧运行时支持的版本，可用 \u003ccode\u003e--release\u003c/code\u003e 指定受支持的目标平台。","q":"本机编译成功的类为什么可能在旧服务器加载失败？","task":"把借阅纯函数独立编译到一个空的输出目录。给库存 2 分别借 1、2、3，解释正常值和异常。","answer":"用 javac -d 生成包目录，从类路径根通过完全限定类名运行。前两次独立调用分别剩余 1 和 0。第三次应进入不足分支，记录输入库存与返回对象由谁保存。"},"b0803":{"id":"b0803","child":"0901","title":"JUnit（Java）","short":"JUnit","links":[["docs.junit.org","https://docs.junit.org/current/writing-tests/parameterized-classes-and-tests.html"]],"alias":"","a":"JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。参数化测试能让同一项规则在多组输入下分别执行并报告结果。","e":"若规则规定库存大于零才允许借阅，可以对 \u003ccode\u003e@ParameterizedTest\u003c/code\u003e 配置 \u003ccode\u003e@CsvSource({\u0026quot;0,false\u0026quot;,\u0026quot;1,true\u0026quot;,\u0026quot;2,true\u0026quot;})\u003c/code\u003e，逐行验证。","h":"参数应覆盖规则发生变化的位置。只选 2、5、10 这类正常值，无法发现把条件误写成大于等于零的问题。","q":"只允许增加两个测试库存值时，为什么零和一比五和十更有价值？","task":"让 JUnit 能发现把 \u003ccode\u003estock \u0026lt; count\u003c/code\u003e 改成 \u003ccode\u003estock \u0026lt;= count\u003c/code\u003e 的错误。","answer":"加入库存恰好等于申请数的参数行，断言成功且剩余为零。临时改坏条件，保留失败测试名，再恢复并用 mvn test 复核。非法数量用 assertThrows 单独覆盖。"},"b0202":{"id":"b0202","child":"0902","title":"J2EE（Java 2 Platform, Enterprise Edition）","short":"J2EE","links":[["docs.oracle.com","https://docs.oracle.com/javaee/1.4/tutorial/doc/Overview2.html"],["tomcat.apache.org","https://tomcat.apache.org/migration-10.html"]],"alias":"","a":"J2EE 是 Java 企业平台的历史名称，后续演变为 Java EE 和 Jakarta EE。平台规定 Web 组件等标准，由兼容的服务器或容器实现。","e":"维护旧借阅系统时，看到 \u003ccode\u003ejavax.servlet\u003c/code\u003e 说明需要核对目标容器。迁入采用 Jakarta Servlet 的 Tomcat 10 时需考虑 \u003ccode\u003ejakarta.servlet\u003c/code\u003e 包名变化。","h":"历史教程适合理解组件职责。应用依赖、导入路径与容器版本必须配套，简单替换服务器可能导致类加载失败。","q":"旧项目的 Servlet 源码能编译，为什么换容器后还要检查包名？","task":"接手说明书写着 J2EE 的老工程，怎样判断能否把现有 WAR 放进本章容器？","answer":"核对源码导入的 javax.servlet 或 jakarta.servlet、目标 Servlet 规范、容器与 JDK 要求。列出重新编译和依赖迁移的影响。只依赖 Servlet 的项目与需要完整企业平台服务的项目分开验证。"},"b0203":{"id":"b0203","child":"0902","title":"Servlet 与 Web 容器（Servlet Container）","short":"Servlet 与 Web 容器","links":[["jakarta.ee","https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1"]],"alias":"Tomcat Jakarta Servlet","a":"Servlet 是处理请求、构造响应的服务器端 Java 组件。Web 容器管理组件生命周期，将匹配 URL 的请求交给相应组件处理。","e":"两个读者同时查书时，容器可以并发调用同一个 Servlet 实例。把当前读者编号放进方法局部变量，可避免两个请求覆盖同一个字段。","h":"Servlet 实例字段可能由多个请求共享。与某次请求绑定的数据应保存在该请求或局部变量中。","q":"把当前读者编号存在 Servlet 的可变实例字段里会产生什么风险？","task":"用 /library/book?id=2 跟踪一次请求，再查 id=abc 和 id=9。","answer":"区分上下文 /library、@WebServlet 的 /book 和查询参数。合法第二本返回零库存，格式错误 400，不存在 404。请求属性只作用于这次转发，不能存到共享实例字段。"},"b0206":{"id":"b0206","child":"0902","title":"WAR 包（Web Application Archive，.war）","short":"WAR 包","links":[["docs.oracle.com","https://docs.oracle.com/javaee/1.4/tutorial/doc/WebApp3.html"],["jakarta.ee","https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1"]],"alias":"","a":"WAR 按约定目录结构打包 Java Web 模块。常见内容有页面、静态资源、\u003ccode\u003eWEB-INF/classes\u003c/code\u003e 下的应用类和 \u003ccode\u003eWEB-INF/lib\u003c/code\u003e 下的依赖。","e":"解开 \u003ccode\u003elibrary.war\u003c/code\u003e 后可以查找负责书目查询的类文件，并检查它依赖的库是否已随包发布或由运行环境提供。","h":"WAR 描述应用交付结构。它通常交给兼容容器部署，能否直接运行还取决于是否额外配置了可执行入口和嵌入式运行环境。","q":"部署时报缺少某个数据库驱动，除检查服务器环境，还应到 WAR 的哪个位置查找？","task":"先不启动容器，用 jar tf 审查 WAR 中的入口类和 JSP，再更换上下文目录名。","answer":"类应在 WEB-INF/classes/study 下，模板在 WEB-INF/pages。容器提供的 Servlet API 不重复打进应用。重新部署后核对实际上下文，旧 URL 失效不一定是 Servlet 映射坏了。"},"b0204":{"id":"b0204","child":"0902","title":"后端渲染（服务端渲染，SSR）","short":"后端渲染","links":[["web.dev","https://web.dev/articles/rendering-on-the-web"]],"alias":"","a":"服务端把数据和模板组合成 HTML 再交给浏览器。动态页面往往在请求到达时生成，浏览器解析 HTML 后就能显示其中的文字。","e":"访问详情页后查看网络面板中主文档的响应。若服务端已把书名填入标题，即使尚未运行前端脚本也能在那里找到书名。","h":"现成的 HTML 也可能来自构建阶段或缓存。仅凭响应中有书名，无法判定本次请求是否执行了数据库查询。","q":"响应中有完整书名，能否证明每次访问都实时查询了库存？","task":"关闭 JavaScript，分别请求第一本和第二本书。用什么证据判断库存文字已在服务器生成？","answer":"用 curl 或查看响应正文，第一本有 2、第二本有 0，正文已经包含标题和库存。浏览器无须再请求一个数据接口。区分生成时间和用户看到页面的时间。"},"b0205":{"id":"b0205","child":"0902","title":"JSP（JavaServer Pages，现称 Jakarta Pages）","short":"JSP","links":[["docs.oracle.com","https://docs.oracle.com/javaee/1.4/tutorial/doc/JSPIntro4.html"],["jakarta.ee","https://jakarta.ee/specifications/pages/4.0/"]],"alias":"","a":"用模板文字、表达式和标签组合动态页面。容器把 JSP 转换成 Servlet 并编译，后续请求可以复用编译结果。","e":"控制器把 \u003ccode\u003ebook\u003c/code\u003e 放到请求作用域，模板用 \u003ccode\u003e${book.title}\u003c/code\u003e 读取属性。查看 HTML 响应时将看到对应书名。","h":"模板负责组织展示。数据库查询留在服务或数据访问层，更便于复用与测试。普通表达式输出仍应按上下文处理转义。","q":"为什么第二次打开书页时能看到不同书名，却通常无须重新编译模板？","task":"让 JSP 在库存为零时多显示一句提示，保留 WEB-INF 内的模板。","answer":"在 Servlet 里设置一个仅由固定文案构成的请求属性，JSP 用 requestScope 读取。比较两本书的响应，确认直连模板不可用。若将来输出外部文本，要按 HTML 上下文转义。"},"b0301":{"id":"b0301","child":"0903","title":"Spring Framework","short":"Spring Framework","links":[["Spring 文档","https://docs.spring.io/spring-framework/reference/overview.html"]],"alias":"","a":"Java 应用框架，围绕对象装配提供事务、数据访问、Web 开发等模块。应用可以选择所需模块，将核心业务写在普通 Java 对象中。","e":"借阅服务只依赖库存接口。Spring 负责把实际仓库传给服务，Web 模块负责把外部请求转成对服务的方法调用。","h":"Spring 生态包含多个项目。分析代码时可分开查找负责对象管理的核心框架、负责 HTTP 的 MVC 模块和提供自动配置的 Boot。","q":"排查控制器如何获得借阅服务时，应先看 Spring 的哪类能力？","task":"把库存实现换成固定返回 8 的测试版本，分别用普通 Java 与 Spring 上下文组装。","answer":"普通版本直接把实现传入构造器，容器版注册该依赖并取出 Shelf。相同输入应得到相同业务值。另查代理调用、生命周期等由容器提供的行为是否出现。"},"b0302":{"id":"b0302","child":"0903","title":"控制反转（IoC，Inversion of Control）","short":"控制反转","links":[["Spring 文档","https://docs.spring.io/spring-framework/reference/core/beans/introduction.html"]],"alias":"IoC 反转控制","a":"把对象创建、依赖选择或调用时机等控制权交给外部机制。以 Spring 为例，容器根据配置创建对象并装配它们之间的关系。","e":"原先借阅服务在内部创建数据库仓库。改造后它只声明需要一个仓库，启动时由容器决定实际使用哪个实现。","h":"IoC 描述控制权的归属。依赖注入是实现它的一种方法，手工传入依赖也可以让业务对象摆脱对具体实现的选择。","q":"仓库实现从数据库换成内存版本时，哪一方应负责选择新实现？","task":"移除配置里的一个必要依赖，预测在哪一阶段暴露问题。","answer":"Shelf 不再自行选择或创建 Stock。普通单例配置在刷新上下文、构造 Bean 时发现所需对象缺失。沿异常链定位缺失类型并补注册，核对实际注入的是预期实现。"},"b0303":{"id":"b0303","child":"0903","title":"依赖注入（DI，Dependency Injection）","short":"依赖注入","links":[["Spring 文档 · 1","https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html"],["Spring 文档 · 2","https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-qualifiers.html"]],"alias":"","a":"对象通过构造器、工厂方法参数或属性接收协作者。构造器注入可直接表达必需依赖，便于在不同环境里单独创建和测试对象。","e":"\u003ccode\u003enew LoanService(fakeRepo)\u003c/code\u003e 给服务传入内存仓库，测试可以预先设定库存并验证处理结果。","h":"若两个 Bean 同时实现所需接口，按类型装配可能出现歧义。可用限定符指定候选项，或为常用实现设定首选地位。","q":"两个仓库都实现同一个接口时，如何消除自动装配歧义？","task":"给同一接口注册两个 Stock 实现，让 Shelf 明确使用其中一个。","answer":"先观察未限定时的候选歧义，再在构造或配置参数加匹配的 @Qualifier，或给默认实现明确优先级。用两个能返回不同数值的实现验证选择结果，避免仅判断启动成功。"},"b0304":{"id":"b0304","child":"0903","title":"Spring 容器（IoC Container）","short":"Spring 容器","links":[["Spring 文档 · 1","https://docs.spring.io/spring-framework/reference/core/beans/basics.html"],["Spring 文档 · 2","https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html"]],"alias":"","a":"\u003ccode\u003eApplicationContext\u003c/code\u003e 读取配置，创建并管理称为 Bean 的对象。对象作用域决定实例如何复用，默认单例按容器内的 Bean 定义计算。","e":"两个控制器在同一上下文注入同一个默认作用域的借阅服务，通常拿到相同对象。另一个独立上下文可以创建自己的实例。","h":"共享实例并不会自动获得线程安全。把当前用户等可变请求数据存入单例字段，会让并发请求相互干扰。","q":"默认单例能否保证整台机器上的所有应用只创建一个实例？","task":"连续两次以名称和类型取出 shelf，再创建第二个上下文。对象身份是否相同？","answer":"在当前默认单例作用域内两种查找取到同一个对象。另一独立上下文有自己的实例与依赖。关闭两个上下文，避免把容器单例理解为整个 JVM 只能有一份。"},"b0305":{"id":"b0305","child":"0903","title":"面向切面编程（AOP，Aspect-Oriented Programming）","short":"面向切面编程","links":[["Spring 文档","https://docs.spring.io/spring-framework/reference/core/aop/proxying.html"]],"alias":"","a":"把计时、日志和事务等跨多个方法的共同行为提取为切面。Spring AOP 常用代理拦截符合条件的方法调用，在目标方法前后执行附加逻辑。","e":"控制器经代理调用 \u003ccode\u003eborrow()\u003c/code\u003e 时会计时。该对象内部执行 \u003ccode\u003ethis.check()\u003c/code\u003e，内部这次调用绕过代理，针对 \u003ccode\u003echeck()\u003c/code\u003e 的计时可能没有记录。","h":"排查切面失效时要看调用路径。若内部方法需要独立拦截，可以把它移到另一个经注入的 Bean 中。","q":"切点匹配了 \u003ccode\u003echeck()\u003c/code\u003e，为何从同一个对象内部调用却看不到计时？","task":"按先后调用代理的 left、twice，再调用直接 new 的对象。先写下每步累计追踪次数。","answer":"本例应是 1、2、2。twice 内部直接调用本对象方法没有再次越过代理边界，直接构造的对象也未走该代理。用测试数出调用次数，不能用返回金额反推切面次数。"},"b0307":{"id":"b0307","child":"0904","title":"Spring Boot","short":"Spring Boot","links":[["Spring 文档","https://docs.spring.io/spring-boot/reference/using/auto-configuration.html"]],"alias":"SpringBoot","a":"在 Spring 基础上用依赖组合与条件式自动配置简化应用启动。类路径上的库、配置属性以及已有 Bean 共同决定某个默认配置是否生效。","e":"存在合适的嵌入式数据库依赖且满足其他条件时，Boot 可配置数据源。显式提供 \u003ccode\u003eDataSource\u003c/code\u003e Bean 后，默认创建逻辑会退让。","h":"发现配置未生效时，先看条件评估报告和用户定义的 Bean。添加依赖并不保证所有相关功能都会启用。","q":"为什么引入内嵌数据库后，应用仍可能使用自定义的数据源？","task":"在项目根运行 mvn package，关掉 IDE 后只靠构建产物启动服务，并换一个端口。","answer":"使用 java -jar 启动可执行包，传入 --server.port=8395。检查服务日志和新端口的 API 响应。内嵌容器、依赖和入口由打包配置组织，不能把普通类文件改名当作可执行包。"},"b0308":{"id":"b0308","child":"0904","title":"约定优于配置（Convention over Configuration）","short":"约定优于配置","links":[["Spring 文档","https://docs.spring.io/spring-boot/reference/using/structuring-your-code.html"]],"alias":"","a":"框架把常见的项目组织方式设为默认行为，开发者只需明确声明例外。理解扫描起点，比记住所有配置项更有助于定位组件缺失。","e":"启动类位于 \u003ccode\u003eorg.example.library\u003c/code\u003e 时，默认组件扫描可覆盖其子包 \u003ccode\u003eorg.example.library.loans\u003c/code\u003e。同级的 \u003ccode\u003eorg.example.catalog\u003c/code\u003e 通常不在范围内。","h":"添加 \u003ccode\u003e@Service\u003c/code\u003e 后仍找不到 Bean，应检查包结构及扫描范围。可上移启动类或显式指定需要扫描的包。","q":"为什么同一个服务类只改了包名，应用启动时就可能找不到它？","task":"同一个包分别使用默认配置与命令行覆盖值启动。列出哪些默认设置成立需要前提。","answer":"比较实际监听端口，利用 --debug 的条件报告检查类路径、现有 Bean 和属性。若组件挪出启动类的扫描范围，先查扫描路径和注册条件，不能期待约定自动发现所有包。"},"b0306":{"id":"b0306","child":"0904","title":"Spring MVC","short":"Spring MVC","links":[["Spring 文档 · 1","https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet.html"],["Spring 文档 · 2","https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responsebody.html"]],"alias":"SpringMVC","a":"基于 Servlet 的 Web 框架。\u003ccode\u003eDispatcherServlet\u003c/code\u003e 接收请求，通过映射和适配器调用控制器，再根据返回值处理视图或写入响应体。","e":"\u003ccode\u003eGET /books/42\u003c/code\u003e 命中返回图书对象的方法。在 \u003ccode\u003e@RestController\u003c/code\u003e 和 JSON 转换器配合下，客户端收到序列化后的图书数据。","h":"普通 \u003ccode\u003e@Controller\u003c/code\u003e 返回字符串时，字符串通常表示视图名。若希望直接输出文本，需要明确采用响应体语义。","q":"同样返回字符串，为什么有的接口直接输出文字，有的却去查找页面模板？","task":"为 /api/books/{id}/borrow 准备无效数量、缺失书号和超库存三种请求。","answer":"按绑定、服务规则、异常映射三层定位。检查 400、404、409 及对应 JSON 字段，最后 GET 确认库存未变。用层内请求测试和实际 HTTP 调用各验一次。"},"b0701":{"id":"b0701","child":"0905","title":"对象关系映射（ORM，Object-Relational Mapping）","short":"对象关系映射","links":[["docs.sqlalchemy.org","https://docs.sqlalchemy.org/en/20/orm/quickstart.html"],["docs.hibernate.org","https://docs.hibernate.org/orm/7.1/introduction/html_single/"]],"alias":"","a":"ORM 建立对象属性与表字段之间的对应关系，把关联和常见读写转换为 SQL。具体工具可能自动跟踪实体变化，也可能要求显式保存。","e":"借阅记录通过 \u003ccode\u003ebook_id\u003c/code\u003e 关联图书。访问三条记录各自的书名时，若按需逐条加载，可能产生一次列表查询和三次关联查询。","h":"遇到 N+1 查询应检查实际 SQL 和加载方式。批量预取或连接查询可减少往返，但大规模关联也可能使返回行数膨胀。","q":"页面只调用一次列表方法，为什么数据库日志却可能出现四条 SELECT？","task":"把同一行库存同时表示成持久化实体和直接查询结果。更新后两者为何会暂时不同？","answer":"明确主键、字段映射、对象状态与数据库事务边界。直接 SQL 更新可能绕过持久化上下文。分别记录内存 getter、真实查询、刷新后 getter 三个结果。"},"b0702":{"id":"b0702","child":"0905","title":"Hibernate（Java）","short":"Hibernate","links":[["docs.hibernate.org","https://docs.hibernate.org/orm/7.1/introduction/html_single/"]],"alias":"","a":"Hibernate ORM 在持久化上下文中跟踪受管实体。脏检查识别对象的字段变化，在刷新阶段将待处理的修改同步到数据库。","e":"在普通事务中加载受管的 \u003ccode\u003eBook\u003c/code\u003e，调用 \u003ccode\u003ebook.setStock(0)\u003c/code\u003e。采用默认刷新策略时，Hibernate 可在提交前生成更新语句。","h":"刷新也可能发生在查询之前。SQL 已发出并不等于事务已经提交，后续回滚仍可撤销事务中的写入。脱管对象也不会自动被持续跟踪。","q":"为什么日志里已经出现 UPDATE，最后重新查询却仍看到旧库存？","task":"持久化库存 2 后 flush，经另一条 SQL 改成 1，再在同一 EntityManager 内 find，最后 refresh。","answer":"本例 find 命中已有受管对象，刷新前仍读到 2。refresh 后才是 1 和新版本。restock 后冲刷修改，事务提交后再从外部读。flush 不等同最终提交。"},"b0703":{"id":"b0703","child":"0905","title":"MyBatis（Java）","short":"MyBatis","links":[["mybatis.org","https://mybatis.org/mybatis-3/sqlmap-xml.html"]],"alias":"","a":"以 SQL 映射为中心，开发者编写语句，由框架绑定参数并将结果映射到对象。可用 \u003ccode\u003eresultMap\u003c/code\u003e 处理列名、属性名和关联结构的差异。","e":"在映射语句中写 \u003ccode\u003eWHERE id = #{id}\u003c/code\u003e 传入图书编号，再把查询结果中的 \u003ccode\u003ebook_title\u003c/code\u003e 映射给对象的 \u003ccode\u003etitle\u003c/code\u003e 属性。","h":"\u003ccode\u003e#{id}\u003c/code\u003e 通过预处理语句绑定参数，\u003ccode\u003e${id}\u003c/code\u003e 执行文本替换。普通输入值应使用绑定参数。修改查询返回的对象后仍需明确执行更新语句。","q":"修改返回对象后一直没有 UPDATE，应检查哪种映射操作是否被调用？","task":"让 MyBatis 用同一旧版本连续执行两次扣库存，再在另一个样本里标记事务回滚。","answer":"SQL 条件同时检查主键、库存和版本，成功时推进版本。两次影响行数依次为 1 和 0。回滚用例中，MyBatis 读到的中间值与最终不留记录可同时成立。"}},"tracks":[],"main":"https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md","series":{"01":["浏览器与交互页面","https://github.com/BuiltByChance/browser-dom-practice"],"02":["HTTP、REST 与身份验证","https://github.com/BuiltByChance/web-protocols-review"],"03":["查询、推送与远程调用","https://github.com/BuiltByChance/api-communication-practice"],"04":["前端构建与质量保障","https://github.com/BuiltByChance/frontend-engineering-review"],"05":["前端框架、状态与多语言","https://github.com/BuiltByChance/ui-frameworks-practice"],"06":["样式、动效与数据可视化","https://github.com/BuiltByChance/css-dataviz-practice"],"07":["页面渲染、发布与跨端开发","https://github.com/BuiltByChance/rendering-platforms-practice"],"08":["服务端开发与测试","https://github.com/BuiltByChance/backend-engineering-review"],"09":["Java Web 与 Spring","https://github.com/BuiltByChance/java-spring-practice"],"10":["Node.js 服务与数据访问","https://github.com/BuiltByChance/node-web-practice"],"11":["微服务、网关与反向代理","https://github.com/BuiltByChance/distributed-services-practice"],"12":["关系型、文档型与分布式数据库","https://github.com/BuiltByChance/data-systems-review"],"13":["缓存与全文检索","https://github.com/BuiltByChance/cache-search-practice"],"14":["消息队列与事件流","https://github.com/BuiltByChance/messaging-streams-practice"],"15":["分布式存储与批量计算","https://github.com/BuiltByChance/bigdata-compute-practice"],"16":["容器、编排与云平台","https://github.com/BuiltByChance/cloud-native-devops-review"],"17":["服务监控、日志与前端观测","https://github.com/BuiltByChance/observability-practice"],"18":["版本控制与持续交付","https://github.com/BuiltByChance/git-cicd-practice"]}}</script>
+<script>"use strict";
+(() => {
+ const $ = id => document.getElementById(id);
+ const db = JSON.parse($("data").textContent);
+ const G = db.groups, D = db.chapters, K = db.terms;
+ const ids = Object.keys(G).sort(), many = ids.length > 1;
+ const chapters = ids.flatMap(n=>G[n].chap), keys = ids.flatMap(n=>G[n].skills);
+ const counts = {all:keys.length,chap:chapters.length};
+ const course = keys.some(k=>K[k].where);
+ const phone = matchMedia("(max-width:850px)");
+ const icon = name=>`<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
+ const escape = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const ext = (url,t)=>`<a target="_blank" rel="noopener noreferrer" href="${escape(url)}">${escape(t)}</a>`;
+ const a = (to,content,cls="")=>`<a class="${cls}" href="#${to}">${content}</a>`;
+ const go = (to,content,cls="")=>a(to,content,"btn "+cls);
+ const button = (cmd,text,cls="",value="")=>`<button type="button" data-do="${cmd}" data-value="${escape(value)}" class="btn ${cls}">${text}</button>`;
+ const tag = d=>`<span class="level ${d.quality==="实测"?"":"part"}">${d.quality}</span>`;
+ const escKey = id=>id ? id.slice(0,2)+"."+id.slice(2) : "";
+ const showList = list=>list.join("");
+ const format = s=>s.toLowerCase().normalize("NFKC").replace(/[\u00a0\s.\-_/，、:()]+/g,"");
+ function plain(html) {
+   const t = document.createElement("template");
+   t.innerHTML = html;
+   return t.content.textContent;
+ }
+ function storeGet(k){
+   try{return localStorage.getItem(k)}catch{return null}
+ }
+ let writable = true;
+ function store(k,v){
+   try{localStorage.setItem(k,v);return true}catch{writable=false;return false}
+ }
+ const prefix="web-study.zh.v3.";
+ const local=prefix+(many?"all":ids[0]);
+ let ledger = {};
+ function cleanLedger(input) {
+   const result = {};
+   if(!input || typeof input!=="object") return result;
+   for(const k of keys) {
+     const saved = input[k];
+     if(!saved || typeof saved !== "object") continue;
+     const mark=[0,1,2].includes(saved.mark)?saved.mark:0;
+     const note=typeof saved.note==="string"?saved.note.slice(0,1800):"";
+     const time=Number.isSafeInteger(saved.time)&&saved.time>=0&&saved.time<8640000000000000?saved.time:0;
+     if(mark||note) result[k]={mark,note,time};
+   }
+   return result;
+ }
+ try{ledger=cleanLedger(JSON.parse(storeGet(local)||"{}"))}catch{}
+ function save(){return store(local,JSON.stringify(ledger))}
+ save();
+ const state=k=>ledger[k]?.mark||0;
+ const done=arr=>arr.filter(k=>state(k)===2).length;
+ const flagged=()=>keys.filter(k=>state(k)===1);
+ const bar=arr=>`<div class="bar"><span style="width:${Math.round(100*done(arr)/Math.max(1,arr.length))}%"></span></div>`;
+ const mark=k=>state(k)===2?`<span class="mark" title="独立完成">${icon("check")}</span>`:state(k)===1?`<span class="mark repeat" title="再练">${icon("flag")}</span>`:"";
+ let last=storeGet(local+".last")||"", toastTimer;
+ function ping(msg) {
+   $("toast").textContent=msg;$("toast").hidden=false;
+   clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2800);
+ }
+ let dark=storeGet(prefix+"theme")==="dark";
+ function applyTheme(){
+   document.documentElement.classList.toggle("night",dark);
+   $("theme").innerHTML=icon(dark?"sun":"moon");
+   $("theme").setAttribute("aria-label",dark?"切换为浅色":"切换为深色");
+   $("theme").title=$("theme").getAttribute("aria-label");
+ }
+ applyTheme();
+ $("theme").onclick=()=>{dark=!dark;applyTheme();store(prefix+"theme",dark?"dark":"light")};
+ function toggleSide(open){
+   open=!!open && phone.matches;
+   $("sidebar").classList.toggle("open",open);$("veil").hidden=!open;
+   $("drawer").setAttribute("aria-expanded",String(open));
+   if(phone.matches) {
+     document.body.style.overflow=open?"hidden":"";
+     $("content").inert=open;
+     document.querySelector(".mast").inert=open;
+     if(open)$("query").focus();
+   } else {
+     document.body.style.overflow="";
+     $("content").inert=false;document.querySelector(".mast").inert=false;
+   }
+ }
+ $("drawer").onclick=()=>toggleSide(true);
+ $("shut").onclick=$("veil").onclick=()=>{toggleSide(false);$("drawer").focus()};
+ phone.addEventListener("change",()=>toggleSide(false));
+ let view="home", current="", activeId="", focusKey="", track="0", mode="chap", matches=[];
+ const titles=Object.fromEntries(keys.map(k=>[k,format(K[k].title+" "+K[k].alias)]));
+ const searchTerms=Object.fromEntries(keys.map(k=>{
+    const r=K[k];
+    return [k,format([r.title,r.alias,r.task,r.answer,r.q,r.a,r.e,r.h].join(" "))];
+ }));
+ const searchDocs=Object.fromEntries(Object.values(D).map(d=>[d.id,format(
+   [G[d.topic].title,d.title,d.goal,d.proof,d.folder,plain(d.body),
+    ...Object.keys(d.files),...Object.values(d.files),...d.ids.map(k=>searchTerms[k])].join(" "))]));
+ const positions=course?[...new Set(keys.flatMap(k=>K[k].where))].sort():[];
+ $("which").innerHTML=`<option value="">全部专题</option>`+ids.map(n=>`<option value="${n}">${n}　${G[n].title}</option>`).join("");
+ $("which").hidden=!many;
+ $("loc").hidden=!course;
+ if(course) $("loc").innerHTML=`<option value="">原编号</option>`+positions.map(p=>`<option>${p}</option>`).join("");
+ if(!many)document.querySelector(".selects").hidden=true;
+ const fit=(text,needles)=>needles.every(s=>text.includes(s));
+ const checkWhere=k=>!$("loc").value||K[k].where?.includes($("loc").value);
+ const checkTopic=id=>!$("which").value||D[id].topic===$("which").value;
+ function list(reveal=false) {
+   const q=$("query").value.trim();
+   const needles=q.split(/\s+/).map(format).filter(Boolean);
+   const results=$("results"), byTopic=new Map();
+   const entryLink=(slug,body,active)=>a(slug,body,active?"active":"");
+   const asTerm=mode!=="chap";
+   const full=mode==="again"?flagged():asTerm?keys:chapters;
+   const set=full.filter(k=>{
+     if(asTerm)return checkTopic(K[k].child)&&checkWhere(k)&&fit(searchTerms[k],needles);
+     return checkTopic(k)&&D[k].ids.some(checkWhere)&&fit(searchDocs[k],needles);
+   });
+   if(!asTerm&&D["0200"]&&!$("loc").value&&checkTopic("0200")&&fit(searchDocs["0200"],needles)) set.splice(set.findIndex(k=>k.slice(0,2)==="02")<0?0:set.findIndex(k=>k.slice(0,2)==="02"),0,"0200");
+   if(needles.length) {
+     function rank(k){
+       const labels=asTerm?[titles[k]]:D[k].ids.map(x=>titles[x]);
+       if(labels.some(s=>s===needles.join("")))return 0;
+       if(labels.some(s=>fit(s,needles)))return 1;
+       if(asTerm||fit(format(D[k].title),needles))return 2;
+       return 3;
+     }
+     set.sort((l,r)=>rank(l)-rank(r));
+   }
+   matches=set;
+   for(const k of set) {
+     const n=asTerm?D[K[k].child].topic:D[k].topic;
+     if(!byTopic.has(n))byTopic.set(n,[]);
+     byTopic.get(n).push(k);
+   }
+   const groupHTML=[];
+   for(const [n,arr] of byTopic) {
+     groupHTML.push(a("topic/"+n,`<span class="num">${n}</span><span class="lab">${G[n].title}</span>`,"title"+(view==="topic"&&current===n?" active":"")));
+     for(const key of arr) {
+       if(asTerm) {
+         const r=K[key];
+         groupHTML.push(entryLink("task/"+key,`<span class="num">${D[r.child].no}</span><span class="lab">${escape(r.title)}</span>${mark(key)}`,focusKey===key));
+       } else {
+         const d=D[key], allDone=d.ids.length&&done(d.ids)===d.ids.length;
+         groupHTML.push(entryLink("chapter/"+key,`<span class="num">${key==="0200"?"★":d.no}</span><span class="lab">${escape(d.title)}</span>${allDone?icon("check"):""}`,activeId===key));
+       }
+     }
+   }
+   for(const x of $("choice").children) {
+     x.classList.toggle("active",x.dataset.mode===mode);
+     x.setAttribute("aria-pressed",String(x.dataset.mode===mode));
+   }
+   $("all").hidden=!q&&!$("loc").value&&!$("which").value&&mode!=="again";
+   const hasCap=!asTerm&&set.includes("0200");
+   $("count").textContent=asTerm?set.length+" 个条目":(set.length-Number(hasCap))+" 章"+(hasCap?" 与 1 个项目":"");
+   results.innerHTML=groupHTML.join("") || `<div class="empty"><p>${mode==="again"&&!flagged().length?"还没有标记再练的条目。做题后可将薄弱项加入这里。":"没有匹配的内容。可以换一个关键词，或切至章节检索正文与源码。"}</p>${button("reset","查看全部","slim")}</div>`;
+   if(reveal){
+      const node=results.querySelector(".active");
+      if(node){
+        const box=results.getBoundingClientRect(),rect=node.getBoundingClientRect();
+        if(rect.top<box.top || rect.bottom>box.bottom)results.scrollTop+=rect.top-box.top-35;
+      }
+   }
+   $("resume").innerHTML=`<div class="statline"><span>独立完成 <b>${done(keys)} / ${keys.length}</b></span><span>${flagged().length} 项再练</span></div>${bar(keys)}`;
+ }
+ function reset(){
+   $("query").value=$("loc").value=$("which").value="";
+   mode="chap";list();$("results").scrollTop=0;
+ }
+ $("all").onclick=reset;
+ $("choice").onclick=e=>{
+   const m=e.target.closest("[data-mode]")?.dataset.mode;
+   if(m){mode=m;list(true);if(!focusKey)$("results").scrollTop=0}
+ };
+ function filter(){list();$("results").scrollTop=0}
+ $("query").oninput=$("which").onchange=filter;
+ $("loc").onchange=()=>{if($("loc").value)mode="term";filter()};
+ $("query").onkeydown=e=>{
+    if(e.key==="Enter"&&matches.length){
+      e.preventDefault();
+      navigate((mode==="chap"?"chapter":"task")+"/"+matches[0]);
+    }
+ };
+ function courseLabel(k) {return K[k].where?`<span class="badge">原编号 ${K[k].where.join(" / ")}</span>`:""}
+ const links=k=>`<div class="references"><span>原始资料</span>${K[k].links.map(([t,url])=>ext(url,t)).join("")}</div>`;
+ const topicLink=n=>G[n]?a("topic/"+n,`${n}　${G[n].title}`):ext(db.series[n][1],db.series[n][0]+" ↗");
+ const crumbs=children=>`<div class="crumbs">${[a("home",many?"学习地图":"专题首页"),...children].join("<i>›</i>")}</div>`;
+ const zip=n=>button("zip",icon("download")+" 导出专题源码","",n);
+ function tile(n) {
+    const g=G[n];
+    return a("topic/"+n,`<div class="statline"><span class="kicker">TOPIC / ${n}</span><span class="small">${g.chap.length} 章 · ${g.skills.length} 题</span></div>
+      <h3>${g.title}</h3><p>${g.goal}</p><div class="meta"><span>${done(g.skills)} / ${g.skills.length} 独立完成</span>${icon("next")}</div>`,"tile");
+ }
+ function trackHTML(){
+   const t=db.tracks.find(x=>x.key===track);
+   const copy=t?`<div class="track-copy">${t.steps}<span class="small">验收　${t.passline}</span></div>`:"";
+   return `<div class="tracks" role="group" aria-label="选择学习路线">${[{key:"0",title:"全部"},...db.tracks].map(tr=>`<button data-do="track" data-value="${tr.key}" class="${tr.key===track?"active":""}" aria-pressed="${tr.key===track}">${tr.title}</button>`).join("")}</div>
+     ${copy}<div class="tilegrid">${(t?t.ids:ids).map(tile).join("")}</div>`;
+ }
+ function home(){
+   const dest=last && valid(last)?last:"chapter/0101";
+   return `<div class="hero"><div>
+       <div class="eyebrow">${ids.length} 个专题　/　${counts.chap} 章　/　${counts.all} 道练习</div>
+       <h1>两个人改同一本书，<br>谁的修改会留下？</h1>
+       <p>用浏览器和 Python 做一次双窗口实验。让一个请求发生冲突，再把两份草稿合并，验证重启后数据还在。</p>
+       <div class="btns">${go("chapter/0200","打开综合项目 "+icon("next"),"primary")}${go(dest,last?"继续上次学习":"从网页基础开始","outline")}</div>
+      </div><div class="trace">
+       <div class="trace-head"><i></i><i></i><span>/api/books/17</span></div>
+       <div class="trace-line"><span>读取书目</span><b>GET　200</b></div>
+       <div class="trace-line"><span>甲改书名</span><b>PATCH　200</b></div>
+       <div class="trace-line fail"><span>乙改状态</span><b>PATCH　412</b></div>
+       <button type="button" data-do="why" aria-expanded="false">为什么会出现 412？</button>
+       <div class="trace-foot" id="why" hidden>乙的 If-Match 仍指向旧版本。重新读取，合并草稿后带新版本提交。</div>
+      </div></div>
+      <div class="headrow"><h2>按专题学习</h2><span class="small">每个专题都可单独下载源码</span></div>
+      <div id="paths">${trackHTML()}</div>
+      <div class="headrow"><h2>怎样检查自己会不会用</h2></div>
+      <section class="section prose"><p>读第一遍时先预测输出，再执行。隔天只看题目，改动一个条件，尝试解释失败。之后合上代码，从空目录完成专题末尾的独立验收。保存测试输出或查询结果，比只记住命令更容易发现遗漏。</p>
+      <p>每章开头注明验证方式。实测指完成指定环境中的核心实验，部分实测会标出未实际运行的环节。历史系统按原始论文做推演。练习题中的变式供你自己实现。</p>
+      <p>在目录中搜索关键词或文件名，按斜线键也可打开搜索。阅读、查题、记录与导出代码可以离线完成。首次安装工具、阅读外部文档和访问 GitHub 要联网。</p></section>`;
+ }
+
+
+ function card(d) {
+    const m=done(d.ids);
+    return a("chapter/"+d.id,`<div class="byline"><span class="number">${d.no==="00"?"★":d.no}</span><h3>${escape(d.title)}</h3>${tag(d)}</div>
+    <p>${escape(d.goal)}</p>${d.ids.length?`<p class="small">${m} / ${d.ids.length} 独立完成　·　${d.ids.map(k=>escape(K[k].short)).join(" / ")}</p>`:""}`,"cardrow");
+ }
+ function topic(n){
+   const g=G[n], q=g.quick, d=D[q.id];
+   return `${many?crumbs(["专题 "+n]):""}
+    <div class="eyebrow">TOPIC　${n}　/　${g.chap.length} 章　/　${g.skills.length} 项练习</div>
+    <h1>${g.title}</h1><p class="lead">${g.goal}。</p>
+    <div class="toolbar">${go("chapter/"+g.chap[0],"从第一章开始 "+icon("next"),"primary")}
+    ${zip(n)}${button("topic-random","随机自测","",n)}${ext(g.url,"GitHub 仓库 ↗")}</div>
+    <div class="quick"><h3>先试一次 · ${a("chapter/"+q.id,d.title)}</h3>
+    <p>准备 ${q.tools}，进入 <code>practice/${d.folder}</code>。</p><p>${q.command}</p><p><strong>核对</strong>　${q.result}</p></div>
+    <div class="section prose">${g.intro}</div>
+    <div class="headrow"><h2>章节与验收目标</h2><span class="small">独立完成 ${done(g.skills)} / ${g.skills.length}</span></div>
+    ${(n==="02"?["0200",...g.chap]:g.chap).map(id=>card(D[id])).join("")}
+    <div class="headrow"><h2>独立验收</h2></div>
+    <section class="section prose">${g.test}</section>
+    <div class="headrow"><h2>接着练</h2></div>
+    <div class="flex">${g.after.map(topicLink).join("　·　")}</div>`;
+ }
+ function header(d,section){
+    const g=G[d.topic];
+    const what=d.no==="00"?"综合项目":"第 "+d.no+" 章";
+    const tabs=[["chapter",icon("book")+" 教程"],...(d.ids.length?[["tasks",icon("flag")+" 练习 "+d.ids.length]]:[]),["file",icon("file")+" 文件 "+Object.keys(d.files).length]];
+    return `${crumbs([...(many?[topicLink(d.topic)]:[]),what])}
+    <h1>${escape(d.title)}</h1><p class="lead">${escape(d.goal)}</p>
+    <div class="evidence">${tag(d)}<span>${escape(d.proof)}</span></div>
+    <div class="subnav">${tabs.map(([t,txt])=>a(t+"/"+d.id,txt,t===section?"active":"")).join("")}</div>`;
+ }
+ function pageButtons(id){
+    const d=D[id], g=G[d.topic], i=g.chap.indexOf(id);
+    return `<div class="paging">${i>0?go("chapter/"+g.chap[i-1],icon("back")+" 上一章"):go("topic/"+d.topic,icon("back")+" 专题目录")}
+    ${i+1<g.chap.length?go("chapter/"+g.chap[i+1],"下一章 "+icon("next")):go("topic/"+d.topic,"专题验收 "+icon("next"))}</div>`;
+ }
+ function chapter(id){
+   const d=D[id];
+   return `${header(d,"chapter")}
+     <div class="headrow" style="margin-top:0"><span class="small">工作目录　<code>practice/${d.folder}</code></span>
+     <span class="btns">${zip(d.topic)}${ext(d.url,"GitHub ↗")}</span></div>
+     <article class="section prose" id="article">${d.body}</article>
+     ${d.ids.length?`<div class="headrow"><h2>本章闭卷练习</h2>${go("task/"+d.ids[0],"开始第一题 "+icon("next"),"primary")}</div>${taskList(d)}`:""}
+     ${pageButtons(id)}`;
+ }
+ function taskList(d){
+    return `<div class="recordlines">${d.ids.map((k,i)=>a("task/"+k,
+      `<div class="statline"><span><b class="mono">${String(i+1).padStart(2,"0")}</b>　${escape(K[k].title)} ${mark(k)}</span>${icon("next")}</div><p>${K[k].task}</p>`,"lineitem")).join("")}</div>`;
+ }
+ function tasks(id) {
+   const d=D[id];
+   return `${header(d,"tasks")}<div class="headrow"><h2>先复述，再动手</h2><span class="small">独立完成 ${done(d.ids)} / ${d.ids.length}</span></div>
+    <div class="btns">${go("task/"+d.ids[0],"从第一题开始","primary")}${button("chapter-random","随机一题","",id)}</div>
+    ${taskList(d)}${pageButtons(id)}`;
+ }
+ function codebox(text,label="",file="") {
+   const s=label||"示例";
+   return `<div class="codebox" data-path="${escape(file)}"><div class="codehead"><span>${escape(s)}</span>
+     <button data-do="wrap" type="button" aria-pressed="false">折行</button>
+     <button data-do="copy" type="button">${icon("copy")} 复制</button>
+     ${file?`<button data-do="download" type="button">${icon("download")} 保存</button>`:""}
+     </div><pre tabindex="0" aria-label="${escape(s)}"><code>${escape(text)}</code></pre></div>`;
+ }
+ function fileView(id,selected){
+   const d=D[id], filenames=Object.keys(d.files);
+   const file=filenames.includes(selected)?selected:filenames.find(x=>x[0]!==".")||filenames[0];
+   return `${header(d,"file")}
+   <div class="headrow"><span class="small">目录　<code>practice/${d.folder}</code></span>${zip(d.topic)}</div>
+   <div class="filelist">${filenames.map(f=>a("file/"+id+"/"+f,escape(f),file===f?"active":"")).join("")}</div>
+   ${file?codebox(d.files[file],file,file):"<p>本章没有额外文件。</p>"}
+   <p class="small">保存单个文件时，浏览器可能只保留文件名。导出专题源码可以保留原有目录和相邻章节。</p>${pageButtons(id)}`;
+ }
+ function quizBody(k) {
+   const r=K[k];
+   return `<p>${r.a}</p><p><b>例子</b>${r.e}</p><p><b>辨析</b>${r.h}</p>${links(k)}`;
+ }
+ function populate() {
+   const main=$("content");
+   for(const raw of main.querySelectorAll(".prose pre")) {
+     const c=raw.querySelector("code");
+     const style=c?.className.replace("language-","")||"";
+     raw.outerHTML=codebox(raw.textContent,style);
+   }
+   if(!activeId) return;
+   const d=D[activeId];
+   for(const item of main.querySelectorAll(".file-slot")) {
+     const path=item.dataset.src;
+     item.outerHTML=codebox(d.files[path],path,path);
+   }
+   for(const node of main.querySelectorAll(".point-slot")){
+     const terms=node.dataset.keys.split(/\s+/);
+     node.className="points";
+     node.innerHTML=`<div class="mini">本节相关自测</div><div>${terms.map(k=>a("task/"+k,escape(K[k].short)+ " "+icon("next"),"chip"+(focusKey===k?" spot":""))).join("")}</div>
+     <details><summary>概念速查与原始资料</summary>${terms.map(k=>`<p><b>${escape(K[k].title)}</b>　${K[k].a}</p>${links(k)}`).join("<hr>")}</details>`;
+     if(terms.includes(focusKey)) {
+        node.id="focuspoint";
+        node.querySelector("details").open=true;
+     }
+   }
+ }
+ function selfTest(k){
+    const r=K[k],d=D[r.child],pos=d.ids.indexOf(k);
+    const sameTopic=G[d.topic].skills;
+    const list=mode==="term"&&matches.includes(k)&&($("query").value||$("loc").value||$("which").value)?matches:sameTopic;
+    const i=list.indexOf(k);
+    const note=ledger[k]?.note||"";
+    return `${crumbs([...(many?[topicLink(d.topic)]:[]),a("tasks/"+r.child,"第 "+d.no+" 章练习"),(pos+1)+" / "+d.ids.length])}
+    <div class="eyebrow">独立练习　${escKey(r.child)} ${courseLabel(k)}</div>
+    <h1>${escape(r.title)}</h1>
+    <div class="toolbar">${go("learn/"+k,icon("book")+" 回看对应讲解","slim")}${go("file/"+r.child,icon("file")+" 本章源码","slim")}${go("tasks/"+r.child,"全部本章练习","slim")}</div>
+    <section class="section quizbox"><h2>01　用自己的话解释</h2>
+      <p class="prompt">${r.q}</p><details><summary>查看概念与例子</summary>${quizBody(k)}</details></section>
+    <section class="section quizbox"><h2>02　动手验证</h2>
+      <p class="prompt">${r.task}</p><details><summary>核对做法与结果</summary><p>${r.answer}</p>
+      <p class="small">验证环境与示例见 ${a("chapter/"+d.id,escape(d.title))}。</p></details></section>
+    <div class="nextactions" id="marking">${marking(k)}</div>
+    <details class="notesbox"${note?" open":""}><summary>我的验证记录</summary>
+      <label class="small" for="memo">写下关键命令、预测、实际现象或待查原因。请勿粘贴真实凭据。</label>
+      <textarea rows="4" maxlength="1800" id="memo" placeholder="我改了什么？怎样证明有效？">${escape(note)}</textarea>
+      <p class="small" id="noteHint">${writable?"输入后自动保存在本机。":"当前无法持久保存，请到记录页导出。"}</p>
+    </details>
+    <div class="paging">${i>0?go("task/"+list[i-1],icon("back")+" 上一题"):go("topic/"+d.topic,icon("back")+" 专题目录")}
+    ${button("random","随机一题","slim")}
+    ${i+1<list.length?go("task/"+list[i+1],"下一题 "+icon("next"),"primary"):go("record","查看进度 "+icon("next"),"primary")}</div>`;
+ }
+ function marking(k){
+   const m=state(k);
+   return button("again",icon("flag")+" 再练",m===1?"selected again":"",k)+button("pass",icon("check")+" 独立完成",m===2?"selected":"",k)+
+      (m?button("unmark","清除标记","slim",k):"")+button("next-weak","换一道待练题","slim",k);
+ }
+ function record(){
+   const all=keys.filter(k=>ledger[k]?.note);
+   const retry=flagged();
+   const ordered=[...new Set([...retry,...all])];
+   return `${crumbs(["我的记录"])}<h1>我的复习记录</h1>
+   <p class="lead">${writable?"进度与备注保存在当前浏览器里。不同文件或设备的本地记录可能分开，换设备前请导出。":"当前浏览器无法保存记录。关闭页面前请导出，下次再导入。"}</p>
+   <div class="stats"><div class="statbox"><strong>${done(keys)}</strong><span class="small">独立完成</span></div>
+   <div class="statbox"><strong>${retry.length}</strong><span class="small">需要再练</span></div>
+   <div class="statbox"><strong>${keys.length-done(keys)-retry.length}</strong><span class="small">还未标记</span></div></div>
+   <div class="toolbar">
+     ${button("next-weak",retry.length?"练一道薄弱题":"练一道未完成题","primary")}
+     ${button("export","导出记录") }${button("import","导入记录")}
+     ${last&&valid(last)?go(last,"上次位置"):""}</div>
+   <p class="small">导出文件包含你写的备注。导入只合并本手册中存在的条目，相同条目保留最近一次修改的版本。</p>
+   <div class="headrow"><h2>再练与备注</h2><span class="small">${all.length} 条笔记</span></div>
+   ${ordered.length?`<div class="recordlines">${ordered.map(k=>a("task/"+k,`<div class="byline">${mark(k)}<b>${escape(K[k].title)}</b></div><p>${escape(ledger[k]?.note||plain(K[k].task))}</p>`,"lineitem")).join("")}</div>`:`<div class="empty">做完一道练习后标记「再练」，或写下自己的验证记录，这里就会显示对应条目。</div>`}
+   <div class="headrow"><h2>分专题进度</h2></div>
+   <div class="recordlines">${ids.map(n=>a("topic/"+n,`<div class="statline"><b>${n}　${G[n].title}</b><span>${done(G[n].skills)} / ${G[n].skills.length}</span></div>${bar(G[n].skills)}`,"lineitem")).join("")}</div>`;
+ }
+
+
+ function valid(input) {
+   const [v,k,...parts]=String(input).split("/");
+   if(["home","record"].includes(v))return !k;
+   if(v==="topic")return Object.hasOwn(G,k);
+   if(v==="task"||v==="learn")return Object.hasOwn(K,k);
+   return ["chapter","file","tasks"].includes(v)&&Object.hasOwn(D,k)&&(v!=="tasks"||D[k].ids.length>0);
+ }
+ function navigate(to) {
+    if(!valid(to))to="home";
+    if(location.hash.slice(1)===to)render();
+    else location.hash=to;
+ }
+ function setGlobal(){
+    $("global").innerHTML=a("home",icon("book")+(many?"学习地图":"专题"),view==="home"||view==="topic"?"active":"")+
+        (D["0200"]?a("chapter/0200",icon("project")+"综合项目",activeId==="0200"?"active":""):"")+
+        a("record",icon("progress")+"记录",view==="record"?"active":"");
+ }
+ function render() {
+   let route;
+   try {route=decodeURIComponent(location.hash.slice(1))}catch{route=""}
+   if(!valid(route))route="home";
+   const [v,k,...tail]=route.split("/");
+   view=v;current=k||"";
+   activeId=["learn","task"].includes(v)?K[k].child:["chapter","file","tasks"].includes(v)?k:"";
+   focusKey=["learn","task"].includes(v)?k:"";
+   if(activeId) {last=route;store(local+".last",route)}
+   if(v==="task"&&mode==="chap"&&!$("query").value)mode="term";
+   if(v==="topic"&&!$("query").value&&!$("loc").value){mode="chap";$("which").value=many?k:""}
+   if(v==="home"&&!$("query").value&&!$("loc").value){mode="chap";$("which").value=""}
+   if(activeId&&$("which").value&&$("which").value!==D[activeId].topic)$("which").value="";
+   toggleSide(false);setGlobal();list(true);
+   const page=$("content");
+   let display;
+   if(v==="home") display=many?home():topic(ids[0]);
+   else if(v==="record")display=record();
+   else if(v==="topic")display=topic(k);
+   else if(v==="tasks")display=tasks(k);
+   else if(v==="file")display=fileView(k,tail.join("/"));
+   else if(v==="task")display=selfTest(k);
+   else display=chapter(activeId);
+   page.innerHTML=display+`<footer class="foot"><span>离线手册　·　进度${writable?"保存在本机":"仅在本次打开时有效"}</span><span>${ext(db.main,"GitHub 总目录 ↗")}　·　<button data-do="print" type="button">打印本页</button></span></footer>`;
+   populate();
+   document.title=(v==="home"&&many?"Web 开发实战复习手册":page.querySelector("h1")?.textContent+" · Web 开发实战");
+   page.focus({preventScroll:true});
+   window.scrollTo(0,0);
+   if(v==="learn") {
+     const point=$("focuspoint");
+     if(point) {
+       const prev=point.previousElementSibling;
+       const target=prev?.tagName==="H2"?prev:point;
+       target.scrollIntoView({block:"start"});
+     }
+   }
+ }
+ const fileSave=(data,name,type)=>{
+    const url=URL.createObjectURL(new Blob([data],{type}));
+    const link=document.createElement("a");
+    link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+ };
+ function saveZip(n) {
+   const data=atob(G[n].zip);
+   const bytes=Uint8Array.from(data,s=>s.charCodeAt(0));
+   fileSave(bytes,G[n].repo+"-practice.zip","application/zip");
+ }
+ async function copy(code){
+   const text=code.textContent;
+   try{await navigator.clipboard.writeText(text);ping("已复制");return}catch{}
+   const selection=getSelection();
+   const range=document.createRange();range.selectNodeContents(code);
+   selection.removeAllRanges();selection.addRange(range);
+   let ok=false;try{ok=document.execCommand("copy")}catch{}
+   if(ok)selection.removeAllRanges();
+   ping(ok?"已复制":"已选中代码，请按 Ctrl / ⌘ + C 复制");
+ }
+ function pick(arr,avoid=""){
+    const other=arr.filter(k=>k!==avoid);
+    const available=other.length?other:arr;
+    if(!available.length)return ping("没有可选题目");
+    navigate("task/"+available[Math.floor(Math.random()*available.length)]);
+ }
+ function updateMark(cmd,k){
+    const next=cmd==="pass"?2:cmd==="again"?1:0;
+    ledger[k]={...(ledger[k]||{}),mark:next,time:Date.now()};
+    if(!next&&!ledger[k].note)delete ledger[k];
+    save();list();$("marking").innerHTML=marking(k);
+    ping(next===1?"已加入再练列表":next===2?"已标记为独立完成":"已清除标记");
+ }
+ $("content").addEventListener("input",e=>{
+   if(e.target.id!=="memo" || view!=="task")return;
+   ledger[focusKey]={mark:state(focusKey),note:e.target.value,time:Date.now()};
+   if(!ledger[focusKey].note&&!ledger[focusKey].mark)delete ledger[focusKey];
+   $("noteHint").textContent=save()?"已保存在本机。":"仅在本次打开时保留，请到记录页导出。";
+ });
+ $("upload").onchange=async e=>{
+   const f=e.target.files?.[0];e.target.value="";
+   if(!f)return;
+   try{
+     if(f.size>4000000)throw Error();
+     const data=JSON.parse(await f.text());
+     if(data.schema!=="web-study-v3"||!data.entries||typeof data.entries!=="object")throw Error();
+     const allowed=cleanLedger(data.entries);let n=0;
+     for(const [k,x] of Object.entries(allowed)){
+        if(!ledger[k]||x.time>=(ledger[k].time||0)){ledger[k]=x;n++}
+     }
+     save();render();ping("已合并 "+n+" 条较新的记录");
+   }catch{ping("未导入。请选择本手册导出的有效 JSON 文件。")}
+ };
+ document.addEventListener("click",e=>{
+   const link=e.target.closest('a[href^="#"]');
+   if(link&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey) {
+      if(link.getAttribute("href")==="#content"){e.preventDefault();$("content").focus();return}
+      if(link.hash===location.hash){e.preventDefault();render()}
+      return;
+   }
+   const b=e.target.closest("[data-do]");
+   if(!b)return;
+   const key=b.dataset.value, cmd=b.dataset.do;
+   const box=b.closest(".codebox");
+   if(cmd==="reset")reset();
+   else if(cmd==="why"){
+      $("why").hidden=!$("why").hidden;
+      b.setAttribute("aria-expanded",String(!$("why").hidden));
+      b.textContent=$("why").hidden?"为什么会出现 412？":"收起解释";
+   }else if(cmd==="track"){
+      track=key;$("paths").innerHTML=trackHTML();
+      $("paths").querySelector("button.active")?.focus({preventScroll:true});
+   }else if(cmd==="print")window.print();
+   else if(cmd==="zip")saveZip(key);
+   else if(cmd==="copy")copy(box.querySelector("code"));
+   else if(cmd==="download"){
+      const file=box.dataset.path;
+      if(activeId && Object.hasOwn(D[activeId].files,file))fileSave(D[activeId].files[file],file.split("/").at(-1),"application/octet-stream");
+   }else if(cmd==="wrap"){
+      const wrap=box.querySelector("pre").classList.toggle("wrap");
+      b.textContent=wrap?"不折行":"折行";b.setAttribute("aria-pressed",String(wrap));
+   }else if(cmd==="random")pick(keys,focusKey);
+   else if(cmd==="topic-random")pick(G[key].skills);
+   else if(cmd==="chapter-random")pick(D[key].ids);
+   else if(["pass","again","unmark"].includes(cmd))updateMark(cmd,key);
+   else if(cmd==="next-weak"){
+      const rest=keys.filter(k=>state(k)!==2&&k!==focusKey);
+      const weak=rest.filter(k=>state(k)===1);
+      if(weak.length)pick(weak);else if(rest.length)pick(rest);
+      else ping("没有其他待练题，可以查看记录或重新自测。");
+   }else if(cmd==="export")fileSave(JSON.stringify({schema:"web-study-v3",entries:ledger},null,2),"web-study-progress.json","application/json");
+   else if(cmd==="import")$("upload").click();
+ });
+ document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&$("sidebar").classList.contains("open")){toggleSide(false);$("drawer").focus();return}
+    if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest("input,select,textarea"))return;
+    if(e.key==="/"){e.preventDefault();if(phone.matches)toggleSide(true);$("query").focus();$("query").select()}
+ });
+ window.addEventListener("hashchange",render);
+ history.scrollRestoration="manual";
+ render();
+})();
+</script>
+</body>
+</html>

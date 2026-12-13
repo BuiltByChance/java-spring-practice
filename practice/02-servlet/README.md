@@ -6,6 +6,15 @@
 
 **实测**　JDK 17、Tomcat 11、本机独立容器。核对 WAR 内容、浏览器操作、400 / 404 和受保护的视图路径
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [RunWar.java](RunWar.java)
+- [src/study/BookServlet.java](src/study/BookServlet.java)
+- [web/WEB-INF/pages/book.jsp](web/WEB-INF/pages/book.jsp)
+
+</details>
+
 <a id="learn-b0202"></a><a id="learn-b0203"></a>
 
 <details>
@@ -13,11 +22,11 @@
 
 **J2EE（Java 2 Platform, Enterprise Edition）**　J2EE 是 Java 企业平台的历史名称，后续演变为 Java EE 和 Jakarta EE。平台规定 Web 组件等标准，由兼容的服务器或容器实现。
 
-[docs.oracle.com](https://docs.oracle.com/javaee/1.4/tutorial/doc/Overview2.html)　·　[tomcat.apache.org](https://tomcat.apache.org/migration-10.html)
+[docs.oracle.com](https://docs.oracle.com/javaee/1.4/tutorial/doc/Overview2.html)　·　[tomcat.apache.org](https://tomcat.apache.org/migration-10.html)　·　[独立练习](#try-b0202)
 
 **Servlet 与 Web 容器（Servlet Container）**　Servlet 是处理请求、构造响应的服务器端 Java 组件。Web 容器管理组件生命周期，将匹配 URL 的请求交给相应组件处理。
 
-[jakarta.ee](https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1)
+[jakarta.ee](https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1)　·　[独立练习](#try-b0203)
 
 </details>
 
@@ -34,7 +43,7 @@ J2EE 是早期企业 Java 平台名称，后来演进为 Java EE、Jakarta EE。
 
 **WAR 包（Web Application Archive，.war）**　WAR 按约定目录结构打包 Java Web 模块。常见内容有页面、静态资源、`WEB-INF/classes` 下的应用类和 `WEB-INF/lib` 下的依赖。
 
-[docs.oracle.com](https://docs.oracle.com/javaee/1.4/tutorial/doc/WebApp3.html)　·　[jakarta.ee](https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1)
+[docs.oracle.com](https://docs.oracle.com/javaee/1.4/tutorial/doc/WebApp3.html)　·　[jakarta.ee](https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1)　·　[独立练习](#try-b0206)
 
 </details>
 
@@ -128,11 +137,11 @@ public class BookServlet extends HttpServlet {
 
 **后端渲染（服务端渲染，SSR）**　服务端把数据和模板组合成 HTML 再交给浏览器。动态页面往往在请求到达时生成，浏览器解析 HTML 后就能显示其中的文字。
 
-[web.dev](https://web.dev/articles/rendering-on-the-web)
+[web.dev](https://web.dev/articles/rendering-on-the-web)　·　[独立练习](#try-b0204)
 
 **JSP（JavaServer Pages，现称 Jakarta Pages）**　用模板文字、表达式和标签组合动态页面。容器把 JSP 转换成 Servlet 并编译，后续请求可以复用编译结果。
 
-[docs.oracle.com](https://docs.oracle.com/javaee/1.4/tutorial/doc/JSPIntro4.html)　·　[jakarta.ee](https://jakarta.ee/specifications/pages/4.0/)
+[docs.oracle.com](https://docs.oracle.com/javaee/1.4/tutorial/doc/JSPIntro4.html)　·　[jakarta.ee](https://jakarta.ee/specifications/pages/4.0/)　·　[独立练习](#try-b0205)
 
 </details>
 
@@ -164,6 +173,85 @@ JSP 由容器翻译与编译成可执行的服务端代码。表达式从 reques
 </details>
 
 [Servlet 6.1](https://jakarta.ee/specifications/servlet/6.1/) · [Jakarta Pages](https://jakarta.ee/specifications/pages/) · [Tomcat 部署](https://tomcat.apache.org/tomcat-11.0-doc/appdev/deployment.html) · [Tomcat 嵌入式 API](https://tomcat.apache.org/tomcat-11.0-doc/api/org/apache/catalina/startup/Tomcat.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0202"></a>
+
+### J2EE（Java 2 Platform, Enterprise Edition）
+
+接手说明书写着 J2EE 的老工程，怎样判断能否把现有 WAR 放进本章容器？
+
+<details>
+<summary>核对做法与结果</summary>
+
+核对源码导入的 javax.servlet 或 jakarta.servlet、目标 Servlet 规范、容器与 JDK 要求。列出重新编译和依赖迁移的影响。只依赖 Servlet 的项目与需要完整企业平台服务的项目分开验证。
+
+[回看讲解](#learn-b0202)
+
+</details>
+
+<a id="try-b0203"></a>
+
+### Servlet 与 Web 容器（Servlet Container）
+
+用 /library/book?id=2 跟踪一次请求，再查 id=abc 和 id=9。
+
+<details>
+<summary>核对做法与结果</summary>
+
+区分上下文 /library、@WebServlet 的 /book 和查询参数。合法第二本返回零库存，格式错误 400，不存在 404。请求属性只作用于这次转发，不能存到共享实例字段。
+
+[回看讲解](#learn-b0203)
+
+</details>
+
+<a id="try-b0206"></a>
+
+### WAR 包（Web Application Archive，.war）
+
+先不启动容器，用 jar tf 审查 WAR 中的入口类和 JSP，再更换上下文目录名。
+
+<details>
+<summary>核对做法与结果</summary>
+
+类应在 WEB-INF/classes/study 下，模板在 WEB-INF/pages。容器提供的 Servlet API 不重复打进应用。重新部署后核对实际上下文，旧 URL 失效不一定是 Servlet 映射坏了。
+
+[回看讲解](#learn-b0206)
+
+</details>
+
+<a id="try-b0204"></a>
+
+### 后端渲染（服务端渲染，SSR）
+
+关闭 JavaScript，分别请求第一本和第二本书。用什么证据判断库存文字已在服务器生成？
+
+<details>
+<summary>核对做法与结果</summary>
+
+用 curl 或查看响应正文，第一本有 2、第二本有 0，正文已经包含标题和库存。浏览器无须再请求一个数据接口。区分生成时间和用户看到页面的时间。
+
+[回看讲解](#learn-b0204)
+
+</details>
+
+<a id="try-b0205"></a>
+
+### JSP（JavaServer Pages，现称 Jakarta Pages）
+
+让 JSP 在库存为零时多显示一句提示，保留 WEB-INF 内的模板。
+
+<details>
+<summary>核对做法与结果</summary>
+
+在 Servlet 里设置一个仅由固定文案构成的请求属性，JSP 用 requestScope 读取。比较两本书的响应，确认直连模板不可用。若将来输出外部文本，要按 HTML 上下文转义。
+
+[回看讲解](#learn-b0205)
+
+</details>
 
 ---
 

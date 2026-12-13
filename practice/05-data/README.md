@@ -6,6 +6,18 @@
 
 **实测**　Spring Boot 4.0、Hibernate 7、MyBatis 4.0 系列启动器及内存 H2。验证版本冲突、刷新与跨访问方式回滚
 
+<details>
+<summary>本章文件 · 6 份</summary>
+
+- [pom.xml](pom.xml)
+- [src/main/java/study/Book.java](src/main/java/study/Book.java)
+- [src/main/java/study/Library.java](src/main/java/study/Library.java)
+- [src/main/java/study/StockMapper.java](src/main/java/study/StockMapper.java)
+- [src/main/resources/application.properties](src/main/resources/application.properties)
+- [src/test/java/study/DataTest.java](src/test/java/study/DataTest.java)
+
+</details>
+
 <a id="learn-b0701"></a><a id="learn-b0702"></a>
 
 <details>
@@ -13,11 +25,11 @@
 
 **对象关系映射（ORM，Object-Relational Mapping）**　ORM 建立对象属性与表字段之间的对应关系，把关联和常见读写转换为 SQL。具体工具可能自动跟踪实体变化，也可能要求显式保存。
 
-[docs.sqlalchemy.org](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)　·　[docs.hibernate.org](https://docs.hibernate.org/orm/7.1/introduction/html_single/)
+[docs.sqlalchemy.org](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)　·　[docs.hibernate.org](https://docs.hibernate.org/orm/7.1/introduction/html_single/)　·　[独立练习](#try-b0701)
 
 **Hibernate（Java）**　Hibernate ORM 在持久化上下文中跟踪受管实体。脏检查识别对象的字段变化，在刷新阶段将待处理的修改同步到数据库。
 
-[docs.hibernate.org](https://docs.hibernate.org/orm/7.1/introduction/html_single/)
+[docs.hibernate.org](https://docs.hibernate.org/orm/7.1/introduction/html_single/)　·　[独立练习](#try-b0702)
 
 </details>
 
@@ -75,7 +87,7 @@ JPA 是持久化 API，Hibernate 在这里负责具体实现。映射把 Java �
 
 **MyBatis（Java）**　以 SQL 映射为中心，开发者编写语句，由框架绑定参数并将结果映射到对象。可用 `resultMap` 处理列名、属性名和关联结构的差异。
 
-[mybatis.org](https://mybatis.org/mybatis-3/sqlmap-xml.html)
+[mybatis.org](https://mybatis.org/mybatis-3/sqlmap-xml.html)　·　[独立练习](#try-b0703)
 
 </details>
 
@@ -178,6 +190,55 @@ TransactionTemplate 界定事务边界。第二个测试在事务里先插入再
 </details>
 
 [Hibernate 用户指南](https://docs.hibernate.org/orm/7.2/userguide/html_single/Hibernate_User_Guide.html) · [MyBatis Java API](https://mybatis.org/mybatis-3/java-api.html) · [MyBatis 与 Spring Boot](https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/) · [Spring 编程式事务](https://docs.spring.io/spring-framework/reference/data-access/transaction/programmatic.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0701"></a>
+
+### 对象关系映射（ORM，Object-Relational Mapping）
+
+把同一行库存同时表示成持久化实体和直接查询结果。更新后两者为何会暂时不同？
+
+<details>
+<summary>核对做法与结果</summary>
+
+明确主键、字段映射、对象状态与数据库事务边界。直接 SQL 更新可能绕过持久化上下文。分别记录内存 getter、真实查询、刷新后 getter 三个结果。
+
+[回看讲解](#learn-b0701)
+
+</details>
+
+<a id="try-b0702"></a>
+
+### Hibernate（Java）
+
+持久化库存 2 后 flush，经另一条 SQL 改成 1，再在同一 EntityManager 内 find，最后 refresh。
+
+<details>
+<summary>核对做法与结果</summary>
+
+本例 find 命中已有受管对象，刷新前仍读到 2。refresh 后才是 1 和新版本。restock 后冲刷修改，事务提交后再从外部读。flush 不等同最终提交。
+
+[回看讲解](#learn-b0702)
+
+</details>
+
+<a id="try-b0703"></a>
+
+### MyBatis（Java）
+
+让 MyBatis 用同一旧版本连续执行两次扣库存，再在另一个样本里标记事务回滚。
+
+<details>
+<summary>核对做法与结果</summary>
+
+SQL 条件同时检查主键、库存和版本，成功时推进版本。两次影响行数依次为 1 和 0。回滚用例中，MyBatis 读到的中间值与最终不留记录可同时成立。
+
+[回看讲解](#learn-b0703)
+
+</details>
 
 ---
 

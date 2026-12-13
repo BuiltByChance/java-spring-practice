@@ -6,6 +6,15 @@
 
 **实测**　Spring Framework 7、AspectJ 注解和 JUnit。对照手工构造、容器代理和内部调用
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [pom.xml](pom.xml)
+- [src/main/java/study/Wiring.java](src/main/java/study/Wiring.java)
+- [src/test/java/study/WiringTest.java](src/test/java/study/WiringTest.java)
+
+</details>
+
 <a id="learn-b0301"></a><a id="learn-b0302"></a><a id="learn-b0303"></a><a id="learn-b0304"></a>
 
 <details>
@@ -13,19 +22,19 @@
 
 **Spring Framework**　Java 应用框架，围绕对象装配提供事务、数据访问、Web 开发等模块。应用可以选择所需模块，将核心业务写在普通 Java 对象中。
 
-[Spring 文档](https://docs.spring.io/spring-framework/reference/overview.html)
+[Spring 文档](https://docs.spring.io/spring-framework/reference/overview.html)　·　[独立练习](#try-b0301)
 
 **控制反转（IoC，Inversion of Control）**　把对象创建、依赖选择或调用时机等控制权交给外部机制。以 Spring 为例，容器根据配置创建对象并装配它们之间的关系。
 
-[Spring 文档](https://docs.spring.io/spring-framework/reference/core/beans/introduction.html)
+[Spring 文档](https://docs.spring.io/spring-framework/reference/core/beans/introduction.html)　·　[独立练习](#try-b0302)
 
 **依赖注入（DI，Dependency Injection）**　对象通过构造器、工厂方法参数或属性接收协作者。构造器注入可直接表达必需依赖，便于在不同环境里单独创建和测试对象。
 
-[Spring 文档 · 1](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-qualifiers.html)
+[Spring 文档 · 1](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-qualifiers.html)　·　[独立练习](#try-b0303)
 
 **Spring 容器（IoC Container）**　`ApplicationContext` 读取配置，创建并管理称为 Bean 的对象。对象作用域决定实例如何复用，默认单例按容器内的 Bean 定义计算。
 
-[Spring 文档 · 1](https://docs.spring.io/spring-framework/reference/core/beans/basics.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html)
+[Spring 文档 · 1](https://docs.spring.io/spring-framework/reference/core/beans/basics.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html)　·　[独立练习](#try-b0304)
 
 </details>
 
@@ -94,7 +103,7 @@ public class Wiring {
 
 **面向切面编程（AOP，Aspect-Oriented Programming）**　把计时、日志和事务等跨多个方法的共同行为提取为切面。Spring AOP 常用代理拦截符合条件的方法调用，在目标方法前后执行附加逻辑。
 
-[Spring 文档](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)
+[Spring 文档](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)　·　[独立练习](#try-b0305)
 
 </details>
 
@@ -152,6 +161,85 @@ twice 里的两次 left 是目标对象自身内部调用，没有再从外面�
 </details>
 
 [Spring IoC](https://docs.spring.io/spring-framework/reference/core/beans/introduction.html) · [依赖](https://docs.spring.io/spring-framework/reference/core/beans/dependencies.html) · [代理与内部调用](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0301"></a>
+
+### Spring Framework
+
+把库存实现换成固定返回 8 的测试版本，分别用普通 Java 与 Spring 上下文组装。
+
+<details>
+<summary>核对做法与结果</summary>
+
+普通版本直接把实现传入构造器，容器版注册该依赖并取出 Shelf。相同输入应得到相同业务值。另查代理调用、生命周期等由容器提供的行为是否出现。
+
+[回看讲解](#learn-b0301)
+
+</details>
+
+<a id="try-b0302"></a>
+
+### 控制反转（IoC，Inversion of Control）
+
+移除配置里的一个必要依赖，预测在哪一阶段暴露问题。
+
+<details>
+<summary>核对做法与结果</summary>
+
+Shelf 不再自行选择或创建 Stock。普通单例配置在刷新上下文、构造 Bean 时发现所需对象缺失。沿异常链定位缺失类型并补注册，核对实际注入的是预期实现。
+
+[回看讲解](#learn-b0302)
+
+</details>
+
+<a id="try-b0303"></a>
+
+### 依赖注入（DI，Dependency Injection）
+
+给同一接口注册两个 Stock 实现，让 Shelf 明确使用其中一个。
+
+<details>
+<summary>核对做法与结果</summary>
+
+先观察未限定时的候选歧义，再在构造或配置参数加匹配的 @Qualifier，或给默认实现明确优先级。用两个能返回不同数值的实现验证选择结果，避免仅判断启动成功。
+
+[回看讲解](#learn-b0303)
+
+</details>
+
+<a id="try-b0304"></a>
+
+### Spring 容器（IoC Container）
+
+连续两次以名称和类型取出 shelf，再创建第二个上下文。对象身份是否相同？
+
+<details>
+<summary>核对做法与结果</summary>
+
+在当前默认单例作用域内两种查找取到同一个对象。另一独立上下文有自己的实例与依赖。关闭两个上下文，避免把容器单例理解为整个 JVM 只能有一份。
+
+[回看讲解](#learn-b0304)
+
+</details>
+
+<a id="try-b0305"></a>
+
+### 面向切面编程（AOP，Aspect-Oriented Programming）
+
+按先后调用代理的 left、twice，再调用直接 new 的对象。先写下每步累计追踪次数。
+
+<details>
+<summary>核对做法与结果</summary>
+
+本例应是 1、2、2。twice 内部直接调用本对象方法没有再次越过代理边界，直接构造的对象也未走该代理。用测试数出调用次数，不能用返回金额反推切面次数。
+
+[回看讲解](#learn-b0305)
+
+</details>
 
 ---
 
